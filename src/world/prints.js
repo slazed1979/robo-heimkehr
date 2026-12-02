@@ -53,3 +53,35 @@ export function paintCrateSide({ base = '#b39a78', mark = C.amber } = {}) {
 export function paintCrateLid({ base = '#c2aa86' } = {}) {
   return (P) => { P.gradient(shade(base, 0.08), shade(base, -0.06), 0.3); P.felt(0.8); P.marks('panel', { color: shade(base, -0.3), alpha: 0.35, size: 0.2 }); };
 }
+
+/** Konsolenfront: dunkles Gehäuse, Bildschirm (leuchtet), Tastenreihen. screen: Farbe des Bildschirms. */
+export function paintConsole({ base = C.steel3, screen = '#7fd0d8', glow = true } = {}) {
+  return (P) => {
+    const { box } = P;
+    P.gradient(shade(base, 0.06), shade(base, -0.12), 0.5); P.felt(0.7);
+    const sx = box.x0 + box.w * 0.12, sw = box.w * 0.76, sy = box.y0 + box.h * 0.5, sh = box.h * 0.36;
+    P.layer((g) => g.fillRect(sx - 0.08, sy - 0.08, sw + 0.16, sh + 0.16), C.steel4, LAYER);
+    P.layer((g) => g.fillRect(sx, sy, sw, sh), screen, { ...LAYER, shadow: 0.2 });
+    P.draw((g) => { g.fillStyle = P2.rgba(shade(screen, -0.4), 0.7); for (let i = 0; i < 4; i++) g.fillRect(sx + sw * 0.1, sy + sh * (0.2 + i * 0.18), sw * (0.3 + ((i * 37) % 5) / 10), sh * 0.07); });
+    if (glow) P.glow((g) => { g.fillStyle = '#fff'; g.fillRect(sx, sy, sw, sh); });
+    P.layer((g) => { for (let i = 0; i < 5; i++) g.fillRect(box.x0 + box.w * (0.14 + i * 0.15), box.y0 + box.h * 0.2, box.w * 0.09, box.h * 0.1); },
+      [C.amber, C.alarm, C.steel1, C.amber, C.pipTeal][0], LAYER);
+    P.innerShade(shade(base, -0.6), { alpha: 0.3, blurPx: 8 });
+  };
+}
+
+/** Tank/Fass-Wand: Bänder und Nieten. */
+export function paintTank({ base = C.steel2, band = C.amber } = {}) {
+  return (P) => {
+    const { box } = P;
+    P.gradient(shade(base, 0.1), shade(base, -0.12), 0.5); P.felt(0.7);
+    P.layer((g) => { g.fillRect(box.x0, box.y0 + box.h * 0.18, box.w, box.h * 0.1); g.fillRect(box.x0, box.y0 + box.h * 0.72, box.w, box.h * 0.1); }, band, { ...LAYER, rim: 0.5 });
+    P.marks('rivet', { color: shade(base, -0.45), alpha: 0.6, size: 0.04, density: 0.4 });
+    P.innerShade(shade(base, -0.6), { alpha: 0.3, blurPx: 8 });
+  };
+}
+
+/** Schlichter Deckel / Oberseite. */
+export function paintLid(base = C.steel1) {
+  return (P) => { P.gradient(shade(base, 0.08), shade(base, -0.06), 0.3); P.felt(0.7); P.marks('panel', { color: shade(base, -0.3), alpha: 0.3, size: 0.25 }); };
+}

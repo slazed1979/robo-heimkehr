@@ -7,7 +7,7 @@ const IDS = ['start', 'sued', 'kreuz', 'nord', 'schott', 'hangar', 'bruch', 'rea
 describe('Grundriss', () => {
   it('rechnet Referenzbild-Pixel in Welt-Einheiten um', () => {
     expect(pxToWorld(836, 470)).toEqual({ x: 0, z: 0 });
-    expect(pxToWorld(936, 570)).toEqual({ x: 10, z: 10 });
+    expect(pxToWorld(1036, 670)).toEqual({ x: 10, z: 10 });
   });
 
   it('hat jeden Raum aus dem Design', () => {
@@ -55,5 +55,38 @@ describe('Grundriss', () => {
     const r = ROOMS.find((q) => q.id === 'start');
     expect(isWalkable(r.x1 - 0.3, r.z1 - 0.3, 0.6)).toBe(false);
     expect(isWalkable(r.x1 - 1.0, r.z1 - 1.0, 0.6)).toBe(true);
+  });
+});
+
+import { wallSegments, onFloor } from '../../src/world/layout.js';
+
+describe('Wände', () => {
+  const segs = wallSegments();
+  it('liefert Wandsegmente', () => { expect(segs.length).toBeGreaterThan(20); });
+  it('kein Wandsegment liegt in einer Türöffnung', () => {
+    for (const d of DOORS) for (const s of segs) {
+      const horiz = s.z0 === s.z1;
+      if (d.axis === 'x' && horiz && Math.abs(s.z0 - d.z) < 0.01) {
+        const overlap = Math.min(s.x1, d.x + d.w / 2) - Math.max(s.x0, d.x - d.w / 2);
+        expect(overlap, `${d.id}`).toBeLessThanOrEqual(0.01);
+      }
+      if (d.axis === 'z' && !horiz && Math.abs(s.x0 - d.x) < 0.01) {
+        const overlap = Math.min(s.z1, d.z + d.w / 2) - Math.max(s.z0, d.z - d.w / 2);
+        expect(overlap, `${d.id}`).toBeLessThanOrEqual(0.01);
+      }
+    }
+  });
+  it('keine doppelten Wände auf gemeinsamen Raumkanten', () => {
+    const keys = segs.map((s) => [s.x0, s.z0, s.x1, s.z1].map((v) => v.toFixed(2)).join());
+    expect(new Set(keys).size).toBe(keys.length);
+    for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) {
+      const a = segs[i], b = segs[j];
+      if (a.z0 === a.z1 && b.z0 === b.z1 && Math.abs(a.z0 - b.z0) < 0.01) expect(Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)).toBeLessThanOrEqual(0.01);
+      if (a.x0 === a.x1 && b.x0 === b.x1 && Math.abs(a.x0 - b.x0) < 0.01) expect(Math.min(a.z1, b.z1) - Math.max(a.z0, b.z0)).toBeLessThanOrEqual(0.01);
+    }
+  });
+  it('onFloor ist ohne Radius dasselbe wie isWalkable mit Radius 0', () => {
+    expect(onFloor(START.x, START.z)).toBe(true);
+    expect(onFloor(START.x, START.z)).toBe(isWalkable(START.x, START.z, 0));
   });
 });
