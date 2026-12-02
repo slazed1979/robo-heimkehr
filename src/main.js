@@ -73,6 +73,13 @@ G.R = { r15: setupRaetsel15(H, G, M), r2: setupRaetsel2(H, G), r3: setupRaetsel3
 if (ROBO.welt) G.R.unruhe = setupUnruhe(H, G, ROBO.welt);
 G.R.finale = setupFinale(H, G, G.R.hangar);
 setupTon(H, G);
+// Titelbild (nicht in Aufnahmen/Tests mit ?capture)
+if (!new URLSearchParams(location.search).has('capture')) {
+  U.bogen.open({ titel: T.titel, render(el) {
+    el.innerHTML = `<p style="font-style:italic">${T.titelbild.untertitel}</p><p style="font-size:14px">${T.steuerung}</p>`;
+    const b = document.createElement('button'); b.className = 'start'; b.textContent = T.titelbild.start; b.onclick = () => { G.ton.unlock(); U.bogen.close(); }; el.appendChild(b); setTimeout(() => b.focus(), 50);
+  } });
+}
 Object.assign(ROBO, { M, cardClips });
 installDebug(H, G);
 document.getElementById('laden').classList.add('weg');

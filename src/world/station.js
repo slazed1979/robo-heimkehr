@@ -2,7 +2,7 @@
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { ROOMS, DOORS, wallSegments, onFloor } from './layout.js';
 import { printSpaceAndDeck } from './space.js';
-import { paintSteelPanel } from './prints.js';
+import { paintSteelPanel, LAYER } from './prints.js';
 import { dressRooms } from './props.js';
 import { dressRooms2 } from './props2.js';
 import { buildLife } from './life.js';
@@ -34,6 +34,15 @@ export function buildStation(H) {
   }
   // Laufen: nur auf Boden (Räume + Türöffnungen); die Wände selbst liegen in den Lücken dazwischen.
   H.walk.block((x, z) => !onFloor(x, z));
+  // Hüllenbruch: zerrissene Wandreste mit glühender Kante entlang der aufgerissenen Außenwand
+  for (let k = 0; k < 5; k++) {
+    const x = BREACH.x0 + 1.2 + k * ((BREACH.x1 - BREACH.x0 - 2.4) / 4), h = [1.6, 0.7, 2.1, 0.9, 1.4][k], w = 2.2;
+    const pts = [[-w / 2, 0], [w / 2, 0], [w / 2, h * 0.6], [w * 0.2, h], [0, h * 0.55], [-w * 0.25, h * 0.9], [-w / 2, h * 0.4]];
+    H.popup(pts, (P) => { paintSteelPanel({ base: C.steel3, panels: 1, stripe: true })(P); const { box } = P;
+      P.layer((g) => { g.lineWidth = 0.14; g.strokeStyle = C.ember; g.beginPath(); for (const [i, [px, py]] of pts.slice(2).entries()) (i ? g.lineTo(px, py) : g.moveTo(px, py)); g.stroke(); }, C.ember, LAYER);
+      P.glow((g) => { g.lineWidth = 0.1; g.strokeStyle = '#fff'; g.beginPath(); for (const [i, [px, py]] of pts.slice(2).entries()) (i ? g.lineTo(px, py) : g.moveTo(px, py)); g.stroke(); }); void box; },
+      { x, z: (BREACH.z0 + BREACH.z1) / 2, yaw: 0 });
+  }
   dressRooms(H);
   dressRooms2(H);
   const life = buildLife(H);

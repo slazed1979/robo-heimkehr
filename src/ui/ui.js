@@ -2,6 +2,7 @@
 import './ui.css';
 import { T } from '../content/texte.de.js';
 import { PARTS } from '../game/state.js';
+import { naechsterTipp } from '../game/tipp.js';
 
 const el = (tag, cls, parent = document.body) => { const e = document.createElement(tag); if (cls) e.className = cls; parent.appendChild(e); return e; };
 // Scherenschnitt-Icons der Schiffsteile (zwei Lagen Papier, Tinte als Kante)
@@ -39,7 +40,7 @@ export function createUI(G) {
   const sperren = (an) => { G.blockiert = an; if (an) { window.dispatchEvent(new Event('blur')); window.__papercraft?.steer(null); } };
   const U = {
     tick() {
-      ziel.textContent = T[S.goal()];
+      const tipp = naechsterTipp(S); ziel.innerHTML = ''; ziel.append(T[S.goal()]); if (tipp) { const z = document.createElement('div'); z.className = 'tipp'; z.style.cssText = 'font-size:13px;font-variant:normal;opacity:.8;margin-top:4px'; z.textContent = T[tipp]; ziel.append(z); }
       const e = G.near();
       if (e && !G.blockiert) { aktion.hidden = false; aktion.innerHTML = `<b>E</b>${T[e.label(S)] ?? e.label(S)}`; } else aktion.hidden = true;
       const found = S.found(), drin = S.installed();

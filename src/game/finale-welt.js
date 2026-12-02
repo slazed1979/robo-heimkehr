@@ -53,6 +53,7 @@ export function setupFinale(H, G, { schiff }) {
   F.on('falsch', () => hebel.forEach((h) => h.sp.set(0)));
   F.on('sieg', () => { flugT = 0; if (H.hero) H.hero.group.visible = false; H.fold(planet, true, 1.2); });
   H.onStep((t, dt) => {
+    if (flugT < 0 && planet.open === 1) H.fold(planet, false);   // der Planet erscheint erst beim Abflug (auch nach Neustart/setOpen)
     const pause = U.pause.isOpen();
     if (!pause && !ende) spielzeit += dt;
     F.tick(dt, pause);
