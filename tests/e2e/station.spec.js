@@ -10,7 +10,8 @@ test('Station lädt ohne Fehler, dicht genug und schnell genug', async ({ page }
   expect(karten).toBeGreaterThanOrEqual(100);
   expect(karten).toBeLessThanOrEqual(1200);
   const stats = await page.evaluate(() => window.__papercraft.printStats());
-  expect(stats.buildMs).toBeLessThan(8000);
+  // Ziel 8 s Ladezeit beim Spieler (lokal gemessen 2.9 s); der CI-Runner rendert ohne GPU ~3.6x langsamer (10.4 s).
+  expect(stats.buildMs).toBeLessThan(process.env.CI ? 15000 : 8000);
   expect(await page.evaluate(() => window.__robo.station === true)).toBe(true);
   mkdirSync('frames', { recursive: true });
   await page.locator('canvas').screenshot({ path: 'frames/overview.png' });
