@@ -1,9 +1,37 @@
-import { createHarness } from 'papercraft/harness.js';
+import { createHarness, MOODS } from 'papercraft/harness.js';
 import { T } from './content/texte.de.js';
+import { buildTestCard } from './world/testcard.js';
+import { C } from './world/palette.js';
+import { buildStation } from './world/station.js';
+import { START, onFloor, roomAt } from './world/layout.js';
+import { createPip } from './actors/pip.js';
+import { installInput } from './game/input.js';
+import { installDebug } from './game/debug.js';
 
 document.getElementById('laden').textContent = T.laden;
 document.getElementById('hint').textContent = T.steuerung;
 
-const H = createHarness({ ground: '#2a3550', bounds: { x0: -40, x1: 40, z0: -40, z1: 40 } });
+// Licht der Station: kühles Stationslicht als Hauptlicht von der Seite, Nacht-Navy als Schattenfarbe.
+const station = { key: '#e4e8ff', ki: 2.4, dir: [-0.8, 0.85, 0.55], fill: '#8fa0d8', fi: 0.8, sky: '#5a6cb0', skyG: '#252a44', si: 0.6,
+  leak: '#2e3a86', wrap: 0.35, glow: 1.4, lamp: 4.5,
+  post: { exposure: 0.86, tint: [0.99, 0.98, 1.03], saturation: 1.02, haze: '#101a40', hazeStart: 30, hazeEnd: 90, hazeAmount: 0.3, vignette: 0.12,
+    vignetteColor: '#0a0c24', shadowTint: '#1a2050', shadowLift: 0.04 } };
+
+// Erst den Ladebildschirm malen lassen (zwei Bilder), dann synchron bauen.
+await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+const H = createHarness({ play: true, ground: C.space, stock: '#eef0f6', mood: 'station', moods: { ...MOODS, station },
+  bounds: { x0: -52, x1: 52, z0: -50, z1: 34 }, view: { pitch: 47, dist: 66, target: [START.x, 1.5, START.z - 5] } });
+window.__robo = { H };
+if (H.flags.TEST) { buildTestCard(H); window.__robo.testkarte = true; }
+else { buildStation(H); window.__robo.station = true; }
+// Pip, die Spielfigur (Vorlage refs/pip-referenz.webp)
+const pip = createPip(H.paper);
+const pipHandle = H.popup(null, null, { node: pip, height: 3.6, x: START.x, z: START.z, yaw: 0 });
+H.setHero(pipHandle, { stride: pip.userData.stride, step: 1.25, surface: () => 'wood' });
+H.onStep((t, dt) => pip.userData.update(dt));
+Object.assign(window.__robo, { START, onFloor, roomAt, pip: { karten: pip.userData.karten, node: pip } });
 H.start();
+installInput(H);
+installDebug(H);
 document.getElementById('laden').classList.add('weg');

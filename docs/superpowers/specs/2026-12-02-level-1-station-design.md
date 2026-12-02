@@ -105,9 +105,22 @@ Builder in Schritt 1 des Skill-Workflows aus; diese Eckpunkte sind gesetzt:
   - Tinte: dunkles Graubraun statt Schwarz
 - **Licht:** kühles Stationslicht von der Seite als Hauptlicht; warme Lichtpools unter Lampen; rotes Pulsieren der
   Brücke; Glutlicht am Bruch. Wird die Station unruhiger, flackern Lampen und das Alarmrot breitet sich aus.
-- **Roboter (Spielfigur):** kleines 3D-Papiermodell aus 10–20 Karten, freundliches „Gesicht“ (Sichtschirm/Augen),
-  deutliche Kontrastfarbe zum grauen Boden (Vorschlag: Senfgelb oder Türkis mit cremefarbenen Details), dreht sich in
-  Laufrichtung, Glieder/Räder bewegen sich mit der Strecke. Name als Arbeitstitel: **„Pip“** **[Vorschlag]**.
+- **Roboter (Spielfigur) [Nutzer, 2026-12-02]:** Vorlage ist `refs/pip-referenz.webp` (vom Nutzer, ersetzt den
+  früheren Entwurf im gesamten Spiel). Als 3D-Papiermodell nachgebaut, Wiedererkennung hat Vorrang:
+  - Kastenkopf in Senfgelb und Creme mit Türkis-Seiten, **zwei große runde Augen** (dunkle Linse, Glanzpunkt, Creme-Ring),
+    Mund-Gitter aus drei Schlitzen, runde Ohr-Scheiben, **Antenne** mit Knick und **rotem Kugelkopf**.
+  - Rumpf: **türkise Brustplatte** mit Creme-**Zahnrad**, Tasche mit **Schraubenschlüssel**, kleinem roten Anhänger,
+    Hosenträger-Laschen; senfgelbe **Schulterpolster**; **Rucksack** hinten.
+  - **Ziehharmonika-Gelenke** (gefaltete Creme-Papierbälge) an Hals, Armen und Beinen; türkise Armmanschetten,
+    Creme-Hände mit Fingern; Stiefel Senfgelb/Türkis mit **Creme-Profilsohle**.
+  - Farben: Senfgelb `#d6a63c`, Türkis `#4f8a88`, Creme `#e6dbc1`, Rot `#c9584a`, Augenlinse `#3a3638`.
+  - Detailgrad: bewusst **über** der Skill-Empfehlung (10–20 Karten) – ca. 30–45 Karten, weil der Nutzer eine sehr
+    detaillierte, flüssig animierte Figur wünscht. Keine Karte darf eine andere schneiden (`cardClips`).
+  - **Animation [Nutzer: so gut und flüssig wie möglich]:** Laufzyklus mit Gegenschwung von Armen und Beinen, die
+    Bälge stauchen und strecken sich im Schritt, leichtes Kopfnicken und Körperwiegen; **Antenne federt** nach
+    (FlapSpring); im Stand Idle: Atmen (Balg), Blinzeln (Augenlider klappen), gelegentliches Umschauen (Kopf dreht);
+    beim Benutzen greift ein Arm nach vorn. Alles mit Federn/Glättung, keine Sprünge, fester Zeitschritt.
+  - Name Arbeitstitel „Pip“ **[Vorschlag]**.
 - **Lebendige Welt (3–5 Arten):** Funkenregen am Bruch, Dampfwölkchen aus Rohren, schwebende Trümmer-Schnipsel im
   Weltraum, kleine Wartungsdrohnen, die umherschwirren, flackernde Lampen. **[Vorschlag]**
 - **Dichte:** Räume voll mit Papier-Requisiten (Kisten, Rohrläufe, Konsolen, Tanks, Kabelrollen, Werkzeugwände), keine
