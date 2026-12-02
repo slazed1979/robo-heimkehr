@@ -21,7 +21,7 @@ export function installDebug(H) {
     yaw: () => H.view.yaw,
     /** Pips Kopfmitte in Bildschirmkoordinaten (-1..1). */
     screen: () => { const p = pc().heroPos; v.set(p.x, 2.2, p.z).project(pc().camera); return { x: v.x, y: v.y }; },
-    /** Ein Echtzeit-Rahmen mit Dauer `sek`, so wie die Schleife ihn bekäme (Klemmung wie im Harness: max 0.05 s). */
-    frame: (sek) => pc().step(Math.min(0.05, Math.max(0, sek))),
+    /** Liegt Pip im scharfen Band der Tilt-Shift-Linse? */
+    scharf: () => { const p = pc().heroPos; return !!H.sharpAt(p.x, p.z); },
   };
 }

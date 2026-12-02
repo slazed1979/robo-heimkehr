@@ -17,6 +17,9 @@ const station = { key: '#e4e8ff', ki: 2.4, dir: [-0.8, 0.85, 0.55], fill: '#8fa0
   post: { exposure: 0.86, tint: [0.99, 0.98, 1.03], saturation: 1.02, haze: '#101a40', hazeStart: 30, hazeEnd: 90, hazeAmount: 0.3, vignette: 0.12,
     vignetteColor: '#0a0c24', shadowTint: '#1a2050', shadowLift: 0.04 } };
 
+// Erst den Ladebildschirm malen lassen (zwei Bilder), dann synchron bauen.
+await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
 const H = createHarness({ play: true, ground: C.space, stock: '#eef0f6', mood: 'station', moods: { ...MOODS, station },
   bounds: { x0: -52, x1: 52, z0: -50, z1: 34 }, view: { pitch: 47, dist: 66, target: [START.x, 1.5, START.z - 5] } });
 window.__robo = { H };

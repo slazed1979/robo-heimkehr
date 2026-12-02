@@ -10,7 +10,7 @@ test('Station lädt ohne Fehler, dicht genug und schnell genug', async ({ page }
   expect(karten).toBeGreaterThanOrEqual(100);
   expect(karten).toBeLessThanOrEqual(1200);
   const stats = await page.evaluate(() => window.__papercraft.printStats());
-  expect(stats.buildMs).toBeLessThan(15000);
+  expect(stats.buildMs).toBeLessThan(8000);
   expect(await page.evaluate(() => window.__robo.station === true)).toBe(true);
   mkdirSync('frames', { recursive: true });
   await page.locator('canvas').screenshot({ path: 'frames/overview.png' });

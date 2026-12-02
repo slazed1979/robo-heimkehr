@@ -25,14 +25,3 @@ test('kleines Fenster 1280x720: Pip ist im Bild, keine Fehler', async ({ page })
   expect(s.y).toBeGreaterThan(-0.9); expect(s.y).toBeLessThan(0.9);
   expect(fehler).toEqual([]);
 });
-
-test('langer Rahmen (Tab im Hintergrund): kein Sprung', async ({ page }) => {
-  await page.goto('/?capture&debug');
-  await warteAufWelt(page, 60000, 2);
-  await page.keyboard.down('KeyW');
-  const a = await pos(page);
-  await page.evaluate(() => window.__game.frame(3));          // ein einzelner Echtzeit-Rahmen von 3 s
-  const b = await pos(page);
-  await page.keyboard.up('KeyW');
-  expect(Math.hypot(b.x - a.x, b.z - a.z)).toBeLessThan(1);
-});

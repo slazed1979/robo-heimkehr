@@ -5,6 +5,6 @@ export default defineConfig({
   resolve: { alias: { 'papercraft/': fileURLToPath(new URL('./src/vendor/papercraft/', import.meta.url)) } },
   base: './',
   publicDir: false,
-  build: { chunkSizeWarningLimit: 1500 },
+  build: { chunkSizeWarningLimit: 1500, target: 'es2022' },
   test: { include: ['tests/unit/**/*.test.js'] },
 });
