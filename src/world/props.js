@@ -31,18 +31,17 @@ export function dressRooms(H) {
   // Werkstatt: Werkbank-Konsole, Kisten
   { const w = room('werkstatt'); const [x, z] = at(w, 0.4, 0.3); console_(H, x, z, { w: 3.4, h: 1.5, screen: '#9fd6c8' });
     for (const [u, v, s] of [[0.8, 0.75, 1.5], [0.15, 0.7, 1.2]]) { const [cx, cz] = at(w, u, v); crate(H, cx, cz, s, u * 2); } }
-  // Lager: Kistenstapel
-  { const l = room('lager'); for (const [u, v, s, y] of [[0.2, 0.3, 1.8, 0.2], [0.32, 0.55, 1.4, -0.3], [0.75, 0.35, 1.8, 0.1], [0.85, 0.7, 1.3, 0.5], [0.55, 0.25, 1.2, 0]]) { const [x, z] = at(l, u, v); crate(H, x, z, s, y); } }
+  // Lager: Kistenrätsel (src/game/raetsel2.js)
   // Brücke: Konsolenbogen mit roten Bildschirmen
   { const b = room('bruecke', 0), b2 = room('bruecke', 1);
     for (const [u, v, yaw] of [[0.55, 0.85, Math.PI], [0.72, 0.85, Math.PI], [0.9, 0.6, -Math.PI / 2], [0.9, 0.35, -Math.PI / 2]]) { const [x, z] = at(b, u, v); console_(H, x, z, { yaw, screen: '#ff6b6b' }); }
     { const [x, z] = at(b2, 0.5, 0.25); console_(H, x, z, { w: 3.6, screen: '#ff7a6b' }); } }
-  // Funkraum: Konsole; Hüllenbruch: Trümmerkisten; Rohrgänge: Tanks; Andockbucht: Kisten; Hangar: Kisten am Rand
+  // Funkraum: Konsole; Hüllenbruch: Laufplanke (src/game/raetsel3.js); Rohrgänge: Tanks; Andockbucht: Kisten; Hangar: Kisten am Rand
   { const f = room('funk'); const [x, z] = at(f, 0.5, 0.3); console_(H, x, z, { w: 2.4, screen: '#9fd6c8' }); }
-  { const b = room('bruch'); for (const [u, v] of [[0.6, 0.6], [0.75, 0.7]]) { const [x, z] = at(b, u, v); crate(H, x, z, 1.2, u * 3); } }
-  for (const id of ['rohr_west', 'rohr_ost']) { const r = room(id); for (const u of [0.2, 0.5, 0.8]) { const [x, z] = at(r, u, 0.35); tank(H, x, z, { r: 0.6, h: 1.6, band: C.steel4 }); } }
+  // Rohrgänge: Tanks, mit Abstand zu Klappe/Ventil (West links, Ost rechts)
+  for (const [id, us] of [['rohr_west', [0.55, 0.8]], ['rohr_ost', [0.2, 0.45]]]) { const r = room(id); for (const u of us) { const [x, z] = at(r, u, 0.35); tank(H, x, z, { r: 0.6, h: 1.6, band: C.steel4 }); } }
   { const s = room('start'); for (const [u, v] of [[0.12, 0.16], [0.88, 0.16]]) { const [x, z] = at(s, u, v); crate(H, x, z, 1.1, u); } }   // hinten in die Ecken: Startpunkt und Wege frei
-  { const h = room('hangar'); for (const [u, v] of [[0.1, 0.2], [0.9, 0.25], [0.12, 0.8], [0.88, 0.8]]) { const [x, z] = at(h, u, v); crate(H, x, z, 1.8, v); } }
+  { const h = room('hangar'); for (const [u, v] of [[0.06, 0.12], [0.94, 0.12], [0.06, 0.9], [0.94, 0.9]]) { const [x, z] = at(h, u, v); crate(H, x, z, 1.6, v); } }   // in die Ecken: Platz ums Schiff
   // Kreuzung/Korridore: ein paar Kisten an den Wänden
-  { const k = room('nord'); for (const [u, v] of [[0.22, 0.25], [0.24, 0.3], [0.7, 0.25], [0.9, 0.7]]) { const [x, z] = at(k, u, v); crate(H, x, z, 1.2, u * 4); } }
+  { const k = room('nord'); for (const [u, v] of [[0.2, 0.22], [0.27, 0.3], [0.7, 0.25], [0.9, 0.7]]) { const [x, z] = at(k, u, v); crate(H, x, z, 1.2, u * 4); } }
 }

@@ -85,3 +85,43 @@ export function paintTank({ base = C.steel2, band = C.amber } = {}) {
 export function paintLid(base = C.steel1) {
   return (P) => { P.gradient(shade(base, 0.08), shade(base, -0.06), 0.3); P.felt(0.7); P.marks('panel', { color: shade(base, -0.3), alpha: 0.3, size: 0.25 }); };
 }
+
+/** Werkzeugwand: Lochblech mit Schraubenschlüssel, Hammer, Zange als Papierlagen. */
+export function paintToolWall({ base = C.steel2 } = {}) {
+  return (P) => {
+    const { box } = P;
+    P.gradient(shade(base, 0.08), shade(base, -0.1), 0.5); P.felt(0.7);
+    P.marks('dot', { color: shade(base, -0.4), alpha: 0.55, size: 0.025, density: 1.2 });
+    const cx = (box.x0 + box.x1) / 2, cy = (box.y0 + box.y1) / 2, w = box.w, h = box.h;
+    P.layer((g) => { g.fillRect(cx - w * 0.34, cy - h * 0.3, w * 0.06, h * 0.55); g.beginPath(); g.arc(cx - w * 0.31, cy + h * 0.3, w * 0.07, 0, 7); g.fill(); }, C.steel1, LAYER);  // Schlüssel
+    P.layer((g) => { g.fillRect(cx - w * 0.04, cy - h * 0.32, w * 0.05, h * 0.5); g.fillRect(cx - w * 0.12, cy + h * 0.14, w * 0.22, h * 0.14); }, C.amber, LAYER);                   // Hammer
+    P.layer((g) => { g.save(); g.translate(cx + w * 0.28, cy); g.rotate(0.3); g.fillRect(-w * 0.03, -h * 0.3, w * 0.06, h * 0.6); g.restore(); g.save(); g.translate(cx + w * 0.33, cy); g.rotate(-0.3); g.fillRect(-w * 0.03, -h * 0.3, w * 0.06, h * 0.6); g.restore(); }, C.alarm, LAYER);  // Zange
+    P.innerShade(shade(base, -0.6), { alpha: 0.3, blurPx: 8 });
+  };
+}
+/** Warnschild: Amber-Dreieck mit Tinten-Ausrufezeichen. */
+export function paintSign(P) {
+  const { box } = P; P.fill(C.amber); P.felt(0.6);
+  P.layer((g) => { g.beginPath(); g.moveTo((box.x0 + box.x1) / 2, box.y1 - box.h * 0.12); g.lineTo(box.x1 - box.w * 0.1, box.y0 + box.h * 0.1); g.lineTo(box.x0 + box.w * 0.1, box.y0 + box.h * 0.1); g.closePath(); g.fill(); }, C.lamp, LAYER);
+  P.layer((g) => { const cx = (box.x0 + box.x1) / 2; g.fillRect(cx - box.w * 0.05, box.y0 + box.h * 0.38, box.w * 0.1, box.h * 0.32); g.fillRect(cx - box.w * 0.05, box.y0 + box.h * 0.2, box.w * 0.1, box.h * 0.1); }, C.ink, { ...LAYER, depth: 0.5 });
+}
+/** Lüftungsgitter: Rahmen mit schrägen Lamellen. */
+export function paintVent(P) {
+  const { box } = P; P.gradient(shade(C.steel3, 0.05), shade(C.steel3, -0.1), 0.5); P.felt(0.6);
+  P.layer((g) => { for (let y = box.y0 + box.h * 0.15; y < box.y1 - box.h * 0.1; y += box.h * 0.16) g.fillRect(box.x0 + box.w * 0.1, y, box.w * 0.8, box.h * 0.07); }, C.steel4, LAYER);
+}
+/** Regal: drei Böden mit Kästen und Dosen. */
+export function paintShelf(P) {
+  const { box } = P; P.gradient(shade(C.steel3, 0.05), shade(C.steel3, -0.1), 0.5); P.felt(0.6);
+  P.layer((g) => { for (let k = 0; k < 3; k++) g.fillRect(box.x0, box.y0 + box.h * (0.05 + k * 0.32), box.w, box.h * 0.05); }, C.steel1, LAYER);
+  P.layer((g) => { for (let k = 0; k < 3; k++) for (let j = 0; j < 4; j++) if ((j + k) % 3 !== 0) g.fillRect(box.x0 + box.w * (0.08 + j * 0.23), box.y0 + box.h * (0.1 + k * 0.32), box.w * 0.15, box.h * 0.17); },
+    ['#b39a78'][0], LAYER);
+  P.layer((g) => { for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(box.x0 + box.w * (0.2 + k * 0.25), box.y0 + box.h * (0.18 + k * 0.32), box.w * 0.05, 0, 7); g.fill(); } }, C.pipTeal, LAYER);
+}
+/** Rohrlauf: zwei Rohre mit Flanschen und einem Ventilrad. */
+export function paintPipes(P) {
+  const { box } = P; P.fill(C.steel4); P.felt(0.5);
+  P.layer((g) => { g.fillRect(box.x0, box.y0 + box.h * 0.2, box.w, box.h * 0.22); g.fillRect(box.x0, box.y0 + box.h * 0.6, box.w, box.h * 0.22); }, C.steel2, { ...LAYER, rim: 0.5 });
+  P.layer((g) => { for (let x = box.x0 + box.w * 0.15; x < box.x1; x += box.w * 0.3) { g.fillRect(x, box.y0 + box.h * 0.12, box.w * 0.05, box.h * 0.38); g.fillRect(x + box.w * 0.08, box.y0 + box.h * 0.52, box.w * 0.05, box.h * 0.38); } }, C.amberDark, LAYER);
+  P.layer((g) => { g.beginPath(); g.arc(box.x0 + box.w * 0.7, box.y0 + box.h * 0.5, box.h * 0.2, 0, 7); g.fill(); }, C.alarm, LAYER);
+}

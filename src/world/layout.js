@@ -43,7 +43,6 @@ const DOOR_PX = [
   ['kreuz-lager', ['kreuz', 'lager'], 985, 385, 'z', 3],
   ['werkstatt-reaktor', ['werkstatt', 'reaktor'], 660, 470, 'x', 3],
   ['reaktor-innen', ['reaktor', 'reaktor'], 325, 470, 'x', 15],
-  ['lager-bruecke', ['lager', 'bruecke'], 1120, 470, 'x', 3],
   ['bruecke-innen', ['bruecke', 'bruecke'], 1450, 470, 'x', 17],
   ['nord-funk', ['nord', 'funk'], 1540, 220, 'z', 3],
   ['sued-rohr_west', ['sued', 'rohr_west'], 800, 745, 'z', 3],
