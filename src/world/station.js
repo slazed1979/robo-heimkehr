@@ -10,7 +10,9 @@ export const WALL_H = 2.8;          // etwas unter Pips Höhe (3.6): Räume blei
 const MAX_LEN = 5;                   // lange Wände in Paneele teilen (Druckauflösung, Abwechslung)
 
 export function buildStation(H) {
-  printSpaceAndDeck(H, { deck: ROOMS, guides: guideLines() });
+  const br = ROOMS.filter((r) => r.id === 'bruecke'), bruch = ROOMS.find((r) => r.id === 'bruch');
+  printSpaceAndDeck(H, { deck: ROOMS, guides: guideLines(),
+    glows: [...br.map((r) => ({ ...r, color: C.alarm, alpha: 0.5 })), { ...bruch, color: C.ember, alpha: 0.45 }] });
   const walls = [];
   let n = 0;
   for (const s of wallSegments()) {

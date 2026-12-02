@@ -3,7 +3,7 @@ import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { C } from './palette.js';
 
 /** Druckt den ganzen Boden. deck: Liste von Rechtecken {x0,x1,z0,z1} (Welt-Einheiten), auf die Deckplatten kommen. */
-export function printSpaceAndDeck(H, { deck = [], guides = [], plate = 4, seed = 20 } = {}) {
+export function printSpaceAndDeck(H, { deck = [], guides = [], glows = [], plate = 4, seed = 20 } = {}) {
   H.printGround(({ g, ppu, X, Z, rnd, washes }) => {
     washes([C.space, C.spaceDeep, C.space, '#1b2440']);             // leise Wolken im Weltraumpapier
     const B = H.bounds;
@@ -25,6 +25,13 @@ export function printSpaceAndDeck(H, { deck = [], guides = [], plate = 4, seed =
         const x = d.x0 + rnd() * (d.x1 - d.x0), z = d.z0 + rnd() * (d.z1 - d.z0);
         g.fillStyle = P2.rgba(rnd() < 0.5 ? C.groundDark : C.steel1, 0.18); g.beginPath(); g.ellipse(X(x), Z(z), (0.2 + rnd() * 0.5) * ppu, (0.1 + rnd() * 0.2) * ppu, rnd() * 3, 0, 7); g.fill();
       }
+    }
+    for (const gl of glows) {                                       // gedruckte Lichtflecken: Alarmrot, Glut
+      const cx = X((gl.x0 + gl.x1) / 2), cz = Z((gl.z0 + gl.z1) / 2), r = Math.max(gl.x1 - gl.x0, gl.z1 - gl.z0) * ppu * 0.6;
+      const gr = g.createRadialGradient(cx, cz, 0, cx, cz, r);
+      gr.addColorStop(0, P2.rgba(gl.color, gl.alpha ?? 0.55)); gr.addColorStop(1, P2.rgba(gl.color, 0));
+      g.save(); g.beginPath(); g.rect(X(gl.x0), Z(gl.z0), (gl.x1 - gl.x0) * ppu, (gl.z1 - gl.z0) * ppu); g.clip();
+      g.fillStyle = gr; g.fillRect(X(gl.x0), Z(gl.z0), (gl.x1 - gl.x0) * ppu, (gl.z1 - gl.z0) * ppu); g.restore();
     }
     for (const line of guides) {                                    // Leitlinien: Creme mit dunklerem Rand, abgerundet
       for (const [col, w] of [[P2.rgba(C.groundDark, 0.9), 0.55], [C.guide, 0.36]]) {
