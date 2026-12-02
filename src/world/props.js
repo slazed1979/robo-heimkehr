@@ -31,8 +31,7 @@ export function dressRooms(H) {
   // Werkstatt: Werkbank-Konsole, Kisten
   { const w = room('werkstatt'); const [x, z] = at(w, 0.4, 0.3); console_(H, x, z, { w: 3.4, h: 1.5, screen: '#9fd6c8' });
     for (const [u, v, s] of [[0.8, 0.75, 1.5], [0.15, 0.7, 1.2]]) { const [cx, cz] = at(w, u, v); crate(H, cx, cz, s, u * 2); } }
-  // Lager: Kistenstapel
-  { const l = room('lager'); for (const [u, v, s, y] of [[0.2, 0.3, 1.8, 0.2], [0.32, 0.55, 1.4, -0.3], [0.75, 0.35, 1.8, 0.1], [0.85, 0.7, 1.3, 0.5], [0.55, 0.25, 1.2, 0]]) { const [x, z] = at(l, u, v); crate(H, x, z, s, y); } }
+  // Lager: Kistenrätsel (src/game/raetsel2.js)
   // Brücke: Konsolenbogen mit roten Bildschirmen
   { const b = room('bruecke', 0), b2 = room('bruecke', 1);
     for (const [u, v, yaw] of [[0.55, 0.85, Math.PI], [0.72, 0.85, Math.PI], [0.9, 0.6, -Math.PI / 2], [0.9, 0.35, -Math.PI / 2]]) { const [x, z] = at(b, u, v); console_(H, x, z, { yaw, screen: '#ff6b6b' }); }

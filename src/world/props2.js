@@ -37,7 +37,6 @@ export function dressRooms2(H) {
   R('reaktor', 0, [['rohre', 0.55, 0.06], ['schild', 0.75, 0.06], ['fass', 0.9, 0.2], ['loescher', 0.95, 0.3], ['gitter', 0.4, 0.06], ['kabelrolle', 0.62, 0.85]]);
   R('reaktor', 1, [['regal', 0.3, 0.12], ['fass', 0.75, 0.2], ['schild', 0.88, 0.07]]);
   R('werkstatt', 0, [['werkzeugwand', 0.75, 0.07], ['werkbank', 0.72, 0.35], ['kabelrolle', 0.12, 0.25], ['loescher', 0.08, 0.1]]);
-  R('lager', 0, [['regal', 0.8, 0.1], ['fass', 0.95, 0.5], ['schild', 0.5, 0.07], ['kabelrolle', 0.05, 0.85]]);
   R('bruecke', 0, [['saeule', 0.15, 0.5], ['loescher', 0.05, 0.9], ['gitter', 0.35, 0.94, Math.PI], ['schild', 0.25, 0.94, Math.PI]]);
   R('bruecke', 1, [['saeule', 0.85, 0.3], ['rohre', 0.5, 0.06]]);
   R('nord', 0, [['rohre', 0.08, 0.08], ['gitter', 0.3, 0.08], ['schild', 0.62, 0.08], ['fass', 0.75, 0.2], ['loescher', 0.97, 0.2]]);
