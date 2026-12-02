@@ -40,7 +40,7 @@ export function dressRooms2(H) {
   R('bruecke', 0, [['saeule', 0.15, 0.5], ['loescher', 0.05, 0.9], ['gitter', 0.35, 0.94, Math.PI], ['schild', 0.25, 0.94, Math.PI]]);
   R('bruecke', 1, [['saeule', 0.85, 0.3], ['rohre', 0.5, 0.06]]);
   R('nord', 0, [['rohre', 0.08, 0.08], ['gitter', 0.3, 0.08], ['schild', 0.62, 0.08], ['fass', 0.75, 0.2], ['loescher', 0.97, 0.2]]);
-  R('bruch', 0, [['truemmer', 0.3, 0.3], ['truemmer', 0.5, 0.45], ['truemmer', 0.2, 0.7], ['schild', 0.85, 0.07], ['fass', 0.9, 0.8]]);
+  R('bruch', 0, [['truemmer', 0.3, 0.22], ['truemmer', 0.55, 0.25], ['truemmer', 0.25, 0.85], ['truemmer', 0.6, 0.88], ['schild', 0.85, 0.07]]);   // Trümmer neben der Planke
   R('funk', 0, [['saeule', 0.5, 0.75], ['kabelrolle', 0.2, 0.85]]);
   R('rohr_west', 0, [['rohre', 0.35, 0.1], ['gitter', 0.7, 0.1]]);
   R('rohr_ost', 0, [['rohre', 0.35, 0.1], ['schild', 0.6, 0.1]]);
