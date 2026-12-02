@@ -7,7 +7,7 @@ test('Station lädt ohne Fehler, dicht genug und schnell genug', async ({ page }
   await page.goto('/?capture');
   await warteAufWelt(page, 60000, 6);
   const karten = await page.evaluate(() => window.__papercraft.cards());
-  expect(karten).toBeGreaterThanOrEqual(100);
+  expect(karten).toBeGreaterThanOrEqual(150);   // Skill-Gesetz 8: dichte Welt
   expect(karten).toBeLessThanOrEqual(1200);
   const stats = await page.evaluate(() => window.__papercraft.printStats());
   // Ziel 8 s Ladezeit beim Spieler (lokal gemessen 2.9 s); der CI-Runner rendert ohne GPU ~3.6x langsamer (10.4 s).

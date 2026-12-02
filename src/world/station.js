@@ -4,6 +4,8 @@ import { ROOMS, DOORS, wallSegments, onFloor } from './layout.js';
 import { printSpaceAndDeck } from './space.js';
 import { paintSteelPanel } from './prints.js';
 import { dressRooms } from './props.js';
+import { dressRooms2 } from './props2.js';
+import { buildLife } from './life.js';
 import { C } from './palette.js';
 
 export const WALL_H = 2.8;          // etwas unter Pips Höhe (3.6): Räume bleiben von oben einsehbar
@@ -33,7 +35,9 @@ export function buildStation(H) {
   // Laufen: nur auf Boden (Räume + Türöffnungen); die Wände selbst liegen in den Lücken dazwischen.
   H.walk.block((x, z) => !onFloor(x, z));
   dressRooms(H);
-  return { walls, doors: DOORS };
+  dressRooms2(H);
+  const life = buildLife(H);
+  return { walls, doors: DOORS, life };
 }
 
 /** Oberer linker Bereich des Hüllenbruchs (Weltkoordinaten): dort ist die Außenwand aufgerissen. */

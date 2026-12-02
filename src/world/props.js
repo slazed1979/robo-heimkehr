@@ -44,5 +44,5 @@ export function dressRooms(H) {
   { const s = room('start'); for (const [u, v] of [[0.12, 0.16], [0.88, 0.16]]) { const [x, z] = at(s, u, v); crate(H, x, z, 1.1, u); } }   // hinten in die Ecken: Startpunkt und Wege frei
   { const h = room('hangar'); for (const [u, v] of [[0.1, 0.2], [0.9, 0.25], [0.12, 0.8], [0.88, 0.8]]) { const [x, z] = at(h, u, v); crate(H, x, z, 1.8, v); } }
   // Kreuzung/Korridore: ein paar Kisten an den Wänden
-  { const k = room('nord'); for (const [u, v] of [[0.22, 0.25], [0.24, 0.3], [0.7, 0.25], [0.9, 0.7]]) { const [x, z] = at(k, u, v); crate(H, x, z, 1.2, u * 4); } }
+  { const k = room('nord'); for (const [u, v] of [[0.2, 0.22], [0.27, 0.3], [0.7, 0.25], [0.9, 0.7]]) { const [x, z] = at(k, u, v); crate(H, x, z, 1.2, u * 4); } }
 }
