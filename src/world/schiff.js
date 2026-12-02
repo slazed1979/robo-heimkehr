@@ -30,11 +30,10 @@ export function buildSchiff(H, { x, z }) {
   const bug = slot(prismFold([[-1.6, 0], [1.6, 0], [0, -2.2]], { h: 1.6, roof: 'flat', paper, seed: 9101, paints: { wall: paintSteelPanel({ base: C.steel2, panels: 1, stripe: false }), roof: paintLid(C.steel2) } }));
   bug.position.set(0, 0.6, -3.5 - 0.18); g.add(bug);
   for (const [bx, bz] of [[-1.3, 2.6], [1.3, 2.6], [-1.3, -2.4], [1.3, -2.4]]) { const b = slot(prismFold(rectFp(0.3, 0.3), { h: 0.46, roof: 'flat', paper, seed: 9110, paints: { wall: paintTank({ band: C.amber }), roof: paintLid() } })); b.position.set(bx, 0, bz + 0.15); g.add(b); }
-  // Flossen (Karten) und Triebwerksdüsen (Achteck-Prismen) am Heck
-  for (const sx of [-1, 1]) { const f = makeCard([[0, 0], [1.6, 0], [1.0, 1.6], [0, 1.0]], { paper, thickness: 0.08, edgeWidth: 0.06, seed: 9120 + sx, folds: [],
-    paint: (P) => { P.fill(C.pip); P.felt(0.7); P.layer((g) => g.fillRect(P.box.x0, P.box.y0, P.box.w, P.box.h * 0.25), C.pipTeal, LAYER); } });
-    f.rotation.y = sx > 0 ? 0 : Math.PI; f.position.set(sx * (1.6 + 0.12), 0.9, 2.2); f.rotation.y += sx * Math.PI / 2 * 0; f.scale.x = 1; f.name = 'flosse';
-    const piv = new THREE.Group(); piv.position.set(sx * (1.6 + 0.12), 0.9, 2.8); piv.rotation.y = sx * -Math.PI / 2; piv.add(f); f.position.set(0, 0, 0); f.rotation.set(0, 0, 0); g.add(piv); }
+  // Flossen: senkrecht vom Rumpf abstehende Karten am Heck (gut sichtbar von oben und von der Seite)
+  for (const sx of [-1, 1]) { const f = makeCard([[0, 0], [1.5, 0], [1.5, 0.5], [0.3, 1.5], [0, 1.5]], { paper, thickness: 0.08, edgeWidth: 0.06, seed: 9120 + sx, folds: [],
+    paint: (P) => { P.fill(C.pip); P.felt(0.7); P.layer((g) => g.fillRect(P.box.x0, P.box.y0, P.box.w, P.box.h * 0.3), C.pipTeal, LAYER); } });
+    f.name = 'flosse'; f.position.set(sx * (1.6 + 0.14), 0.75, 2.9); f.scale.x = sx; g.add(f); }
   for (const sx of [-1.25, 1.25]) { const d = slot(prismFold(ngon(0.3, 8), { h: 0.5, roof: 'flat', paper, seed: 9130, center: true, paints: { wall: paintTank({ base: C.steel3, band: C.alarm }), roof: paintLid(C.steel4) } }));
     d.rotation.x = Math.PI / 2; d.position.set(sx, 0.4, 3.5 + 0.2 + 0.55); g.add(d); }
   // Halterungen: Umriss-Karten am Rumpf, an denen das Teil anklappt

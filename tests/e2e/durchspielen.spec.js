@@ -40,7 +40,7 @@ test('das ganze Level durchspielen – nur Benutzen, Laufen und Rätselknöpfe, 
   for (const p of ['antrieb', 'treibstoff', 'huelle', 'navkern', 'kuppel']) await b(`halter:${p}`);
   expect(await page.evaluate(() => window.__game.S.ready())).toBe(true);
   await page.evaluate(() => window.__game.tick());
-  await expect(page.locator('#ziel')).toContainText('komplett');
+  await expect(page.locator('#ziel')).toContainText('Andockklammern');   // mit dem fertigen Schiff beginnt das Finale
   console.log(`Durchlauf (Testbrowser, ohne GPU): ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   expect(fehler).toEqual([]);
 });

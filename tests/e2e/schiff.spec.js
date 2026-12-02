@@ -10,7 +10,7 @@ test('alle fünf Teile einsetzen macht das Schiff bereit; keine Schnitte am Schi
   for (const p of parts) expect(await page.evaluate((id) => window.__game.benutze(`halter:${id}`), p), p).toBe('ok');
   await page.evaluate(() => window.__papercraft.step(2));
   expect(await page.evaluate(() => window.__game.S.ready())).toBe(true);
-  await expect(page.locator('#ziel')).toContainText('komplett');
+  await expect(page.locator('#ziel')).toContainText('Andockklammern');   // mit dem fertigen Schiff beginnt das Finale
   expect(await page.evaluate(() => window.__robo.cardClips(window.__robo.G.R.hangar.schiff.group).map((c) => `${c.a}/${c.b}`))).toEqual([]);
   expect(fehler).toEqual([]);
 });

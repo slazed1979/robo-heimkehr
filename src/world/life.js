@@ -19,7 +19,8 @@ export function buildLife(H) {
   const b = r('bruecke'), alarm = new THREE.PointLight(C.alarmGlow, 0, 26, 1.6);
   alarm.position.set((b.x0 + b.x1) / 2, 4.5, (b.z0 + b.z1) / 2); H.scene.add(alarm);
   let tt = 0;
-  H.onStep((t, dt) => { life.update(dt, H.target); tt += dt; alarm.intensity = 14 + 12 * Math.max(0, Math.sin(tt * 2.2)); });
+  life.alarmStaerke = 0.4;                         // wächst mit der Unruhe (src/game/unruhe-welt.js)
+  H.onStep((t, dt) => { life.update(dt, H.target); tt += dt; const k = life.alarmStaerke; alarm.intensity = (14 + 12 * Math.max(0, Math.sin(tt * (2.2 + k)))) * (0.5 + k); });
   H.onRestart(() => life.reset(H.target));
   return life;
 }

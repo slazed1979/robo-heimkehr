@@ -11,6 +11,7 @@ test('E benutzt das Objekt vor Pip; Klick ins Bild klappt die Welt nicht flach',
   expect(await page.evaluate(() => window.__game.S.has('testding'))).toBe(true);
   await page.mouse.click(400, 300);
   await page.evaluate(() => window.__papercraft.step(1));
-  expect(await page.evaluate(() => window.__robo.H.hinges.every((h) => h.open === 1))).toBe(true);
+  // Der Planet bleibt bis zum Abflug bewusst zugeklappt.
+  expect(await page.evaluate(() => window.__robo.H.hinges.filter((h) => h.group.name !== 'planet').every((h) => h.open === 1))).toBe(true);
   expect(fehler).toEqual([]);
 });

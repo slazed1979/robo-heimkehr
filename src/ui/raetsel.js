@@ -18,6 +18,7 @@ export function kuehlungBogen(U, K, onSolved) {
       if (K.solved()) { onSolved(); setTimeout(() => U.bogen.close(), 600); }
     };
     g.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || K.solved()) return; K.rotate(Number(b.dataset.i)); draw(); });
+    const z = document.createElement('button'); z.className = 'zuruecksetzen'; z.textContent = 'Zurücksetzen'; z.onclick = () => { K.reset(); draw(); }; el.appendChild(z);
     draw();
   } });
 }
@@ -33,6 +34,7 @@ export function sicherungBogen(U, K, onSolved) {
       if (K.solved()) { onSolved(); setTimeout(() => U.bogen.close(), 600); }
     };
     Sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || K.solved()) return; K.toggle(Number(b.dataset.i)); draw(); });
+    const z = document.createElement('button'); z.className = 'zuruecksetzen'; z.textContent = 'Zurücksetzen'; z.onclick = () => { [0, 1, 2].forEach((i) => K.set(i, false)); draw(); }; el.appendChild(z);
     draw();
   } });
 }

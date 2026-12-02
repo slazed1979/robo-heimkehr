@@ -2,6 +2,7 @@
 import './ui.css';
 import { T } from '../content/texte.de.js';
 import { PARTS } from '../game/state.js';
+import { naechsterTipp } from '../game/tipp.js';
 
 const el = (tag, cls, parent = document.body) => { const e = document.createElement(tag); if (cls) e.className = cls; parent.appendChild(e); return e; };
 // Scherenschnitt-Icons der Schiffsteile (zwei Lagen Papier, Tinte als Kante)
@@ -30,12 +31,16 @@ export function createUI(G) {
   const pause = el('div', 'pause'); const pb = el('div', 'blatt zettel', pause);
   pb.innerHTML = `<h2 style="margin:0 0 12px;font-variant:small-caps;font-weight:normal">${T.pause.titel}</h2><p style="font-size:14px">${T.steuerung}</p>`;
   const bWeiter = el('button', '', pb); bWeiter.textContent = T.pause.weiter;
+  const regler = el('div', '', pb); regler.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin:10px 0;text-align:left';
+  regler.innerHTML = `<label for="vol-musik">${T.pause.musik}</label><input id="vol-musik" name="musik" type="range" min="0" max="1" step="0.05" value="0.6">
+    <label for="vol-fx">${T.pause.effekte}</label><input id="vol-fx" name="effekte" type="range" min="0" max="1" step="0.05" value="1">`;
+  regler.addEventListener('input', () => G.ton?.setLautstaerke({ musik: regler.querySelector('[name=musik]').value, effekte: regler.querySelector('[name=effekte]').value }));
   const bNeu = el('button', '', pb); bNeu.textContent = T.pause.neustart;
 
-  const sperren = (an) => { G.blockiert = an; if (an) { window.dispatchEvent(new Event('blur')); window.__papercraft?.steer(null); } };
+  const sperren = (an) => { G.blockiert = an || !!G.dauerhaftGesperrt; if (an) { window.dispatchEvent(new Event('blur')); window.__papercraft?.steer(null); } };
   const U = {
     tick() {
-      ziel.textContent = T[S.goal()];
+      const tipp = naechsterTipp(S); ziel.innerHTML = ''; ziel.append(T[S.goal()]); if (tipp) { const z = document.createElement('div'); z.className = 'tipp'; z.style.cssText = 'font-size:13px;font-variant:normal;opacity:.8;margin-top:4px'; z.textContent = T[tipp]; ziel.append(z); }
       const e = G.near();
       if (e && !G.blockiert) { aktion.hidden = false; aktion.innerHTML = `<b>E</b>${T[e.label(S)] ?? e.label(S)}`; } else aktion.hidden = true;
       const found = S.found(), drin = S.installed();
@@ -62,6 +67,7 @@ export function createUI(G) {
     /** Sprechblase über einem Weltpunkt; verschwindet nach ms oder beim nächsten say. */
     say(wer, text, weltPunkt, ms = 5000) {
       U.zuletzt = { wer, text };
+      G.ton?.event('sprechen');
       U._blase?.remove(); const b = el('div', 'blase zettel'); b.innerHTML = `<span class="wer"></span><span class="txt"></span>`;
       b.querySelector('.wer').textContent = wer; b.querySelector('.txt').textContent = text; U._blase = b; U._blaseAt = weltPunkt;
       clearTimeout(U._bt); U._bt = setTimeout(() => { b.remove(); if (U._blase === b) U._blase = null; }, ms);
