@@ -36,3 +36,24 @@ export function sicherungBogen(U, K, onSolved) {
     draw();
   } });
 }
+
+// Symbole des Tresorcodes als Tinte auf Karton
+export const SYMBOL_SVG = {
+  stern: '<path d="M20 4l4.7 10 10.8 1.2-8 7.4 2.2 10.6L20 28l-9.7 5.2 2.2-10.6-8-7.4L15.3 14z" fill="#e0a446" stroke="#2b2633" stroke-width="2"/>',
+  welle: '<path d="M4 20q6-10 12 0t12 0 8-4" fill="none" stroke="#4f8a88" stroke-width="5" stroke-linecap="round"/>',
+  zahnrad: '<circle cx="20" cy="20" r="10" fill="#9fa8bb" stroke="#2b2633" stroke-width="2"/><g stroke="#2b2633" stroke-width="5">' + [0, 45, 90, 135].map((a) => `<line x1="20" y1="4" x2="20" y2="36" transform="rotate(${a} 20 20)"/>`).join('') + '</g><circle cx="20" cy="20" r="4" fill="#efe2cc"/>',
+  dreieck: '<path d="M20 5l15 28H5z" fill="#c8404b" stroke="#2b2633" stroke-width="2"/>',
+};
+export function codeBogen(U, K, symbole, onSolved) {
+  U.bogen.open({ titel: 'Tresorkonsole', render(el) {
+    el.innerHTML = '<p style="margin:0 0 8px">Vier Symbole in der richtigen Reihenfolge.</p><div class="anzeige" style="display:flex;gap:8px;justify-content:center;min-height:48px;margin-bottom:10px"></div><div class="tasten" style="display:flex;gap:10px;justify-content:center"></div><p class="info" style="text-align:center;min-height:1.4em;margin:8px 0 0"></p>';
+    const A = el.querySelector('.anzeige'), Tst = el.querySelector('.tasten'), info = el.querySelector('.info');
+    Tst.innerHTML = symbole.map((s) => `<button data-s="${s}" aria-label="${s}" style="width:64px;height:64px;padding:0"><svg viewBox="0 0 40 40" width="44" height="44">${SYMBOL_SVG[s]}</svg></button>`).join('');
+    const draw = () => { A.innerHTML = K.eingabe().map((s) => `<svg viewBox="0 0 40 40" width="40" height="40">${SYMBOL_SVG[s]}</svg>`).join(''); };
+    Tst.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || K.solved()) return;
+      const r = K.press(b.dataset.s); draw();
+      if (r === 'falsch') info.textContent = 'Brrzz – falsch. Die Eingabe wurde gelöscht.';
+      if (r === 'geloest') { info.textContent = 'Klick! Der Tresor entriegelt.'; onSolved(); setTimeout(() => U.bogen.close(), 700); } });
+    draw();
+  } });
+}

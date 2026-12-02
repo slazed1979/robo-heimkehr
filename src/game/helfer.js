@@ -4,9 +4,9 @@ import { createHelfer } from '../actors/helfer.js';
 import { T } from '../content/texte.de.js';
 
 /** art: 'brumm'|'funke'|'echo'; braucht: Liste von Items; onOk: (S) => void (Belohnung). */
-export function setupHelfer(H, G, { art, x, z, yaw = 0, braucht, onOk }) {
+export function setupHelfer(H, G, { art, x, z, yaw = 0, braucht, onOk, solid = 0.9 }) {
   const model = createHelfer(H.paper, art);
-  const handle = H.popup(null, null, { node: model, height: 2, x, z, yaw, solid: 0.9 });
+  const handle = H.popup(null, null, { node: model, height: 2, x, z, yaw, solid });
   H.onStep((t, dt) => model.userData.update(dt));
   const txt = T.helfer[art], flag = `${art}_ok`;
   let stufe = 0;
