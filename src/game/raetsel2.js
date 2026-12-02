@@ -39,7 +39,7 @@ export function setupRaetsel2(H, G) {
     if (Math.abs(dc) + Math.abs(dr) !== 1) return G.U.melde(T['kisten.neben']);
     if (b.schwer && !S.flag('brumm_ok')) return G.U.melde(T['kisten.schwer']);
     if (!K.push(pc, pr, dc, dr, S.flag('brumm_ok'))) return G.U.melde(T['kisten.geht_nicht']);
-    sync();
+    sync(); G.ton?.event('kiste');
     if (K.solved() && S.solve('kisten')) { treib.zeigen(); chip2.zeigen(); G.U.melde('Der Weg zum Regal ist frei!'); }
   }
   // Regal mit Treibstoffzelle und Chip B (Chip steckte in einer Kiste)

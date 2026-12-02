@@ -51,7 +51,7 @@ export function setupRaetsel3(H, G, M) {
   H.onStep((t, dt) => {
     const time = window.__papercraft?.time ?? t;
     for (const [s, d] of duesen.entries()) {
-      const ziel = R.gefahr(s, time) ? 1 : 0; d.auf += (ziel - d.auf) * (1 - Math.exp(-dt * 14));
+      const ziel = R.gefahr(s, time) ? 1 : 0; if (ziel && d.auf < 0.05 && Math.hypot((window.__papercraft?.heroPos.x ?? 99) - R.mitte(s), (window.__papercraft?.heroPos.z ?? 99) - zP) < 14) G.ton?.event('dampf'); d.auf += (ziel - d.auf) * (1 - Math.exp(-dt * 14));
       d.pivot.rotation.x = -Math.PI / 2 * (1 - d.auf);                 // flach → aufrecht (Papier klappt am Falz)
       d.lampe.visible = R.warnung(s, time) || R.gefahr(s, time);
     }

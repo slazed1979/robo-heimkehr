@@ -22,7 +22,7 @@ export const T = {
   'aktion.oeffnen': 'öffnen',
   teile: { antrieb: 'Antriebsdüse', treibstoff: 'Treibstoffzelle', huelle: 'Hüllenplatte', navkern: 'Navigationskern', kuppel: 'Cockpitkuppel' },
   dinge: { oelkanne: 'Ölkanne', batterie: 'Ersatzbatterie', brenner: 'Schneidbrenner', chip1: 'Speicherchip A', chip2: 'Speicherchip B', testding: 'Testding' },
-  pause: { titel: 'Pause', weiter: 'Weiter', steuerung: 'Steuerung', neustart: 'Neu starten' },
+  pause: { titel: 'Pause', weiter: 'Weiter', steuerung: 'Steuerung', neustart: 'Neu starten', musik: 'Musik', effekte: 'Geräusche' },
   bogen: { schliessen: 'Schließen (Esc)', zuruecksetzen: 'Zurücksetzen' },
   erhalten: (name) => `${name} eingesteckt`,
   'kisten.neben': 'Stell dich direkt neben die Kiste, dann schiebst du sie mit E.',

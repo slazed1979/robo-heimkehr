@@ -19,6 +19,7 @@ import { setupRaetsel4 } from './game/raetsel4.js';
 import { setupHangar } from './game/hangar.js';
 import { setupUnruhe } from './game/unruhe-welt.js';
 import { setupFinale } from './game/finale-welt.js';
+import { setupTon } from './audio/verdrahten.js';
 
 document.getElementById('laden').textContent = T.laden;
 document.getElementById('hint').textContent = T.steuerung;
@@ -71,6 +72,7 @@ H.onStep((t, dt) => {
 G.R = { r15: setupRaetsel15(H, G, M), r2: setupRaetsel2(H, G), r3: setupRaetsel3(H, G, M), r4: setupRaetsel4(H, G, M), hangar: setupHangar(H, G) };
 if (ROBO.welt) G.R.unruhe = setupUnruhe(H, G, ROBO.welt);
 G.R.finale = setupFinale(H, G, G.R.hangar);
+setupTon(H, G);
 Object.assign(ROBO, { M, cardClips });
 installDebug(H, G);
 document.getElementById('laden').classList.add('weg');

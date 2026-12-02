@@ -304,16 +304,18 @@ export class PaperSound {
   unlock() {
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;   // robo-heimkehr: ohne Web Audio stumm bleiben statt abzustürzen
       try { this.ctx = new AC({ sampleRate: 48000, latencyHint: 'interactive' }); } catch { this.ctx = new AC(); }
       this.chain = buildChain(this.ctx, this.ctx.destination);
       this.chain.master.gain.value = 0.855 * 2 * this.volume;
     }
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (this.ctx?.state === 'suspended') this.ctx.resume();
     return this.ctx;
   }
   setMuted(m) { this.muted = m; if (this.ctx) this.chain.master.gain.setTargetAtTime(m ? 0 : 0.855 * 2 * this.volume, this.ctx.currentTime, 0.015); }
   _play(buf, level, pan, when) {
-    const ctx = this.ctx, now = ctx.currentTime;
+    const ctx = this.ctx; if (!ctx) return false;   // robo-heimkehr: stumm ohne Web Audio
+    const now = ctx.currentTime;
     this.voices = this.voices.filter((v) => v.end > now);
     if (this.voices.length >= this.maxVoices) return false;
     const ab = ctx.createBuffer(1, buf.length, ctx.sampleRate); ab.getChannelData(0).set(buf);
