@@ -1,0 +1,7 @@
+node_modules/
+dist/
+frames/
+test-results/
+playwright-report/
+.superpowers/
+__pycache__/
