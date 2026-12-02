@@ -7,7 +7,9 @@ export function setupTon(H, G) {
   const freischalten = () => T.unlock();
   addEventListener('keydown', freischalten, true); addEventListener('pointerdown', freischalten, true);
   const rf = H.recordFlap, rs = H.recordStep;
-  H.recordFlap = (ev = {}) => { rf?.(ev); if (ev.up !== false || ev.size > 0.3) T.flap({ size: Math.min(0.7, ev.size ?? 0.4), up: ev.up !== false }); };
+  // gespiegelte Klappgeräusche gedrosselt: höchstens eines je 120 ms (Kollaps/Rücksetzpunkt falten Hunderte Karten)
+  let letzteKlappe = -1;
+  H.recordFlap = (ev = {}) => { rf?.(ev); const t = performance.now(); if (t - letzteKlappe < 120) return; letzteKlappe = t; T.flap({ size: Math.min(0.7, ev.size ?? 0.4), up: ev.up !== false }); };
   H.recordStep = (ev = {}) => { rs?.(ev); T.step(ev); };
   const S = G.S;
   S.on('erhalten', () => { T.event('aufheben'); T.musik.setDichte(effekte(S.unrest()).musikDichte); });

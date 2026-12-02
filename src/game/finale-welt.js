@@ -19,13 +19,13 @@ export function setupFinale(H, G, { schiff }) {
   // Andockhebel an der Westwand des Hangars, mit Punkte-Tafeln (Reihenfolge)
   const hx = hangar.x0 + 3.0, hz0 = (hangar.z0 + hangar.z1) / 2 - 2.4;
   const hebel = [0, 1, 2].map((i) => {
-    const z = hz0 + i * 2.4, pivot = new THREE.Group(); pivot.position.set(hx, 1.0, z); pivot.rotation.y = Math.PI / 2; H.scene.add(pivot);
+    const z = hz0 + i * 2.4, pivot = new THREE.Group(); pivot.position.set(hx, 1.0, z); H.scene.add(pivot);   // Hebel zeigt zur Kamera (+z)
     const arm = makeCard(P2.shape.rect(0.3, 1.5), { paper: H.paper, thickness: 0.07, edgeWidth: 0.05, seed: 9500 + i, folds: [], paint: (P) => { P.fill(C.steel2); P.felt(0.6); P.layer((g) => g.fillRect(P.box.x0, P.box.y1 - 0.35, P.box.w, 0.35), C.alarm, LAYER); } });
     arm.name = `hebel ${i}`; pivot.add(arm);
     const punkte = REIHENFOLGE.indexOf(i) + 1;
     const tafel = makeCard(P2.shape.rect(1.0, 0.7), { paper: H.paper, thickness: 0.05, edgeWidth: 0.04, seed: 9510 + i, folds: [],
       paint: (P) => { P.fill(C.steel4); P.felt(0.5); P.layer((g) => { for (let k = 0; k < punkte; k++) { g.beginPath(); g.arc(P.box.x0 + 0.2 + k * 0.3, (P.box.y0 + P.box.y1) / 2, 0.11, 0, 7); g.fill(); } }, C.amber, LAYER); } });
-    tafel.position.set(hangar.x0 + 0.4, 2.4, z); tafel.rotation.y = Math.PI / 2; H.scene.add(tafel);
+    tafel.position.set(hx + 1.4, 0.04, z + 0.2); tafel.rotation.x = -Math.PI / 2; tafel.name = `hebel tafel ${i}`; H.scene.add(tafel);   // liegt vor dem Hebel am Boden, von oben lesbar
     const sp = new Spring({ hz: 2.2, zeta: 0.4 });
     G.I.add({ id: `hebel:${i}`, x: hx + 1.3, z, reach: 2.0, label: () => (F.phase() === 'countdown' ? 'aktion.ziehen' : null), use: () => {
       const r = F.hebel(i); if (r === 'falsch') U.melde(T.finale.falsch); if (r === 'geloest') { S.setFlag('klammern_los'); U.melde(T.finale.geloest); } } });
@@ -41,7 +41,7 @@ export function setupFinale(H, G, { schiff }) {
       P.layer((g) => { for (const [dx, dy, r] of [[-1, 0.6, 1.2], [1.2, -0.8, 1.0], [0.4, 1.6, 0.7]]) { g.beginPath(); g.arc(cx + dx, cy + dy, r, 0, 7); g.fill(); } }, '#c9a25a', LAYER);
       P.layer((g) => { g.beginPath(); g.arc(cx - 0.8, cy - 1.4, 0.9, 0, 7); g.fill(); }, '#4f8a88', LAYER); },
     { x: (hangar.x0 + hangar.x1) / 2 + 14, z: hangar.z0 - 10, yaw: 0 });
-  H.fold(planet, false); planet.reset?.(0);                     // der Planet liegt flach, bis Pip abhebt
+  H.fold(planet, false); planet.group.name = 'planet';                     // der Planet liegt flach, bis Pip abhebt
   // Zeit
   let spielzeit = 0, kollapsT = -1, flugT = -1, ende = false;
   const rang = () => H.hinges.filter((h) => h !== H.hero && h !== planet && h.z > hangar.z1 + 0.5).sort((a, b) => b.z - a.z);
@@ -51,13 +51,14 @@ export function setupFinale(H, G, { schiff }) {
   F.on('checkpoint', () => { H.setOpen(true); H.fold(planet, false); gefaltet = 0; for (const h of hebel) h.sp.set(0); window.__papercraft?.place(hangar.x0 + 6, hangar.z1 - 3); U.melde(T.finale.checkpoint); });
   F.on('hebel', (i) => hebel[i].sp.set(1));
   F.on('falsch', () => hebel.forEach((h) => h.sp.set(0)));
-  F.on('sieg', () => { flugT = 0; if (H.hero) H.hero.group.visible = false; H.fold(planet, true, 1.2); });
+  F.on('sieg', () => { flugT = 0; G.blockiert = true; G.dauerhaftGesperrt = true; window.dispatchEvent(new Event('blur')); if (H.hero) H.hero.group.visible = false; H.fold(planet, true, 1.2); });
   H.onStep((t, dt) => {
-    if (flugT < 0 && planet.open === 1) H.fold(planet, false);   // der Planet erscheint erst beim Abflug (auch nach Neustart/setOpen)
+    if (flugT < 0) { planet.group.visible = false; if (planet.open === 1) H.fold(planet, false); }   // der Planet erscheint erst beim Abflug (auch nach Neustart/setOpen)
+    else planet.group.visible = true;
     const pause = U.pause.isOpen();
     if (!pause && !ende) spielzeit += dt;
     F.tick(dt, pause);
-    for (const h of hebel) { h.sp.step(dt); h.pivot.rotation.z = -h.sp.x * 1.2; }
+    for (const h of hebel) { h.sp.step(dt); h.pivot.rotation.x = h.sp.x * 1.1; }
     if (F.phase() === 'countdown' || F.phase() === 'geloest') {
       zettel.style.display = ''; const r = Math.ceil(F.restzeit()); zettel.textContent = F.phase() === 'geloest' ? T.finale.geloest : `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`;
       if (F.phase() === 'countdown') {                         // Station faltet sich von Süden her zusammen

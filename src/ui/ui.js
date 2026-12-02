@@ -37,7 +37,7 @@ export function createUI(G) {
   regler.addEventListener('input', () => G.ton?.setLautstaerke({ musik: regler.querySelector('[name=musik]').value, effekte: regler.querySelector('[name=effekte]').value }));
   const bNeu = el('button', '', pb); bNeu.textContent = T.pause.neustart;
 
-  const sperren = (an) => { G.blockiert = an; if (an) { window.dispatchEvent(new Event('blur')); window.__papercraft?.steer(null); } };
+  const sperren = (an) => { G.blockiert = an || !!G.dauerhaftGesperrt; if (an) { window.dispatchEvent(new Event('blur')); window.__papercraft?.steer(null); } };
   const U = {
     tick() {
       const tipp = naechsterTipp(S); ziel.innerHTML = ''; ziel.append(T[S.goal()]); if (tipp) { const z = document.createElement('div'); z.className = 'tipp'; z.style.cssText = 'font-size:13px;font-variant:normal;opacity:.8;margin-top:4px'; z.textContent = T[tipp]; ziel.append(z); }

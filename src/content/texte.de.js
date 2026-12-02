@@ -22,7 +22,7 @@ export const T = {
   'aktion.einsteigen': 'einsteigen',
   finale: { start: 'Die Station bricht zusammen! 90 Sekunden …', falsch: 'Klonk – falsche Reihenfolge. Die Hebel springen zurück.', geloest: 'Die Klammern sind los!',
     kollaps: 'Zu spät – die Station faltet sich zusammen …', checkpoint: 'Noch ein Versuch! Das Schiff steht noch.', sieg: 'Level 1 geschafft!',
-    zeit: (s) => `Spielzeit: ${Math.floor(s / 60)} min ${Math.round(s % 60)} s`, nochmal: 'Nochmal spielen', heim: 'Pip fliegt nach Hause.' },
+    zeit: (s) => `Spielzeit: ${Math.floor(s / 60)} min ${Math.floor(s % 60)} s`, nochmal: 'Nochmal spielen', heim: 'Pip fliegt nach Hause.' },
   'aktion.nehmen': 'aufheben',
   'aktion.benutzen': 'benutzen',
   'aktion.sprechen': 'sprechen',

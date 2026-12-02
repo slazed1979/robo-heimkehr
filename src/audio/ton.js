@@ -3,6 +3,9 @@
 import { synthFlap, synthStep } from 'papercraft/lib/paper-sound.js';
 import { makeHallIR, scheduleWarmBell, scheduleHarpPluck } from 'papercraft/lib/paper-music.js';
 
+/** Termin, der in der Vergangenheit liegt (Tab im Hintergrund), auf jetzt setzen statt verpasste Töne nachzuholen. */
+export const aufholen = (termin, jetzt) => Math.max(termin, jetzt);
+
 const SKALA = [50, 53, 55, 57, 60, 62, 65, 67, 69, 72];      // D-Dorisch-ähnlich, ruhig und geheimnisvoll
 export function createTon() {
   const AC = typeof window !== 'undefined' ? (window.AudioContext || window.webkitAudioContext) : null;
@@ -40,6 +43,7 @@ export function createTon() {
   };
   function planen() {
     if (!T.ctx) return; const jetzt = T.ctx.currentTime;
+    naechsteGlocke = aufholen(naechsteGlocke, jetzt); naechsterPuls = aufholen(naechsterPuls, jetzt);
     if (jetzt + 0.4 > naechsteGlocke) {                           // Glocken: selten und ruhig, dichter mit der Unruhe
       const m = SKALA[(seed = (seed * 7 + 3) % SKALA.length)];
       scheduleWarmBell(T.ctx, hall, m + 12, naechsteGlocke, { vel: 0.09 + T.dichte * 0.05, pan: (seed % 3 - 1) * 0.4, dur: 3.2 });
