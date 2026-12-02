@@ -4,6 +4,7 @@ import { buildTestCard } from './world/testcard.js';
 import { C } from './world/palette.js';
 import { buildStation } from './world/station.js';
 import { START } from './world/layout.js';
+import { createPip } from './actors/pip.js';
 
 document.getElementById('laden').textContent = T.laden;
 document.getElementById('hint').textContent = T.steuerung;
@@ -14,10 +15,16 @@ const station = { key: '#e4e8ff', ki: 2.4, dir: [-0.8, 0.85, 0.55], fill: '#8fa0
   post: { exposure: 1.05, tint: [0.99, 0.98, 1.03], saturation: 0.9, haze: '#101a40', hazeStart: 30, hazeEnd: 90, hazeAmount: 0.3, vignette: 0.12,
     vignetteColor: '#0a0c24', shadowTint: '#1a2050', shadowLift: 0.04 } };
 
-const H = createHarness({ ground: C.space, stock: '#eef0f6', mood: 'station', moods: { ...MOODS, station },
-  bounds: { x0: -52, x1: 52, z0: -50, z1: 34 }, view: { pitch: 47, dist: 66, target: [START.x, 1.5, START.z - 16] } });
+const H = createHarness({ play: true, ground: C.space, stock: '#eef0f6', mood: 'station', moods: { ...MOODS, station },
+  bounds: { x0: -52, x1: 52, z0: -50, z1: 34 }, view: { pitch: 47, dist: 66, target: [START.x, 1.5, START.z - 5] } });
 window.__robo = { H };
 if (H.flags.TEST) { buildTestCard(H); window.__robo.testkarte = true; }
 else { buildStation(H); window.__robo.station = true; }
+// Pip, die Spielfigur (Vorlage refs/pip-referenz.webp)
+const pip = createPip(H.paper);
+const pipHandle = H.popup(null, null, { node: pip, height: 3.6, x: START.x, z: START.z, yaw: 0 });
+H.setHero(pipHandle, { stride: pip.userData.stride, step: 1.25, surface: () => 'wood' });
+H.onStep((t, dt) => pip.userData.update(dt));
+Object.assign(window.__robo, { START, pip: { karten: pip.userData.karten, node: pip } });
 H.start();
 document.getElementById('laden').classList.add('weg');
