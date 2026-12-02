@@ -31,7 +31,7 @@ export function createState() {
     ready: () => PARTS.every((p) => installed.has(p)),
     /** Schlüssel des aktuellen Ziels für das HUD (Texte in texte.de.js). */
     goal() {
-      if (S.ready()) return 'ziel.bereit';
+      if (S.ready()) return flags.has('klammern_los') ? 'ziel.einsteigen' : flags.has('finale') ? 'ziel.hebel' : 'ziel.bereit';
       if (PARTS.some((p) => inv.has(p))) return 'ziel.einsetzen';
       if (!flags.has('hangar_gesehen')) return 'ziel.start';
       return 'ziel.teile';
