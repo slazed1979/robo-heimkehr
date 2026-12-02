@@ -48,7 +48,7 @@ export function setupRaetsel2(H, G) {
   const treib = pickup(H, G, { id: 'treibstoff', x: rx - 0.5, z: rz, sichtbar: false });
   const chip2 = pickup(H, G, { id: 'chip2', x: rx + 0.6, z: rz + 0.4, sichtbar: false });
   // Zurückstellen (gegen Festfahren)
-  const zx = lager.x0 + 0.6, zz = lager.z1 - 0.8;
+  const zx = lager.x0 - 1.4, zz = lager.z1 - 1.2;   // in der Kreuzung vor der Lagertür: immer erreichbar, egal wie die Kisten stehen
   G.I.add({ id: 'kisten:zurueck', x: zx, z: zz, reach: 2.2, label: (S) => (S?.solved('kisten') ? null : 'kisten.zurueck'), use: () => { K.reset(); sync(); } });
   // Brumm vor dem Lagereingang, Ölkanne in der Andockbucht
   setupHelfer(H, G, { art: 'brumm', x: lager.x0 - 2.2, z: lager.z0 + 1.6, yaw: Math.PI / 2, braucht: ['oelkanne'] });

@@ -4,7 +4,7 @@ import { sammleFehler, warteAufWelt } from './helpers.js';
 
 test('Station lädt ohne Fehler, dicht genug und schnell genug', async ({ page }) => {
   const fehler = sammleFehler(page);
-  await page.goto('/?capture');
+  await page.goto('/?capture&debug');
   await warteAufWelt(page, 60000, 6);
   const karten = await page.evaluate(() => window.__papercraft.cards());
   expect(karten).toBeGreaterThanOrEqual(150);   // Skill-Gesetz 8: dichte Welt

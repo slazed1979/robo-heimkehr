@@ -32,20 +32,22 @@ await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
 const H = createHarness({ play: true, ground: C.space, stock: '#eef0f6', mood: 'station', moods: { ...MOODS, station },
   bounds: { x0: -52, x1: 52, z0: -50, z1: 34 }, view: { pitch: 47, dist: 66, target: [START.x, 1.5, START.z - 5] } });
-window.__robo = { H };
-if (H.flags.TEST) { buildTestCard(H); window.__robo.testkarte = true; }
-else { buildStation(H); window.__robo.station = true; }
+const DEBUG = new URLSearchParams(location.search).has('debug');
+const ROBO = { H };   // nur mit ?debug als window.__robo sichtbar (Tests, Aufnahmen)
+if (DEBUG) window.__robo = ROBO;
+if (H.flags.TEST) { buildTestCard(H); ROBO.testkarte = true; }
+else { buildStation(H); ROBO.station = true; }
 // Pip, die Spielfigur (Vorlage refs/pip-referenz.webp)
 const pip = createPip(H.paper);
 const pipHandle = H.popup(null, null, { node: pip, height: 3.6, x: START.x, z: START.z, yaw: 0 });
 H.setHero(pipHandle, { stride: pip.userData.stride, step: 1.25, surface: () => 'wood' });
 H.onStep((t, dt) => pip.userData.update(dt));
-Object.assign(window.__robo, { START, onFloor, roomAt, pip: { karten: pip.userData.karten, node: pip } });
+Object.assign(ROBO, { START, onFloor, roomAt, pip: { karten: pip.userData.karten, node: pip } });
 H.start();
 installInput(H);
 const G = createGame(H, pip);
-window.__robo.G = G;
-const U = createUI(G); G.U = U; window.__robo.U = U;
+ROBO.G = G;
+const U = createUI(G); G.U = U; ROBO.U = U;
 let uiT = 0;
 H.onStep((t, dt) => { uiT += dt; if (uiT > 0.1) { uiT = 0; U.tick(); } U.place(); });
 U.tick();
@@ -65,6 +67,6 @@ H.onStep((t, dt) => {
   if (p && !M.schott.isOpen() && Math.hypot(p.x - M.schott.x, p.z - M.schott.z) < 6) M.schott.open();
 });
 G.R = { r15: setupRaetsel15(H, G, M), r2: setupRaetsel2(H, G), r3: setupRaetsel3(H, G, M), r4: setupRaetsel4(H, G, M), hangar: setupHangar(H, G) };
-Object.assign(window.__robo, { M, cardClips });
+Object.assign(ROBO, { M, cardClips });
 installDebug(H, G);
 document.getElementById('laden').classList.add('weg');

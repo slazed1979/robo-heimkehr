@@ -24,7 +24,7 @@ export function createUI(G) {
   const dinge = el('div', '', inv); dinge.style.display = 'flex'; dinge.style.gap = '6px';
 
   // Papierbogen
-  const bogen = el('div', 'bogen'); const blatt = el('div', 'blatt zettel', bogen);
+  const bogen = el('div', 'bogen'); const blatt = el('div', 'blatt zettel', bogen); bogen.inert = true;
   let onClose = null;
   // Pause
   const pause = el('div', 'pause'); const pb = el('div', 'blatt zettel', pause);
@@ -49,9 +49,9 @@ export function createUI(G) {
         blatt.innerHTML = ''; const h = el('h2', '', blatt); h.textContent = titel;
         const body = el('div', '', blatt); render?.(body);
         const b = el('button', '', blatt); b.textContent = T.bogen.schliessen; b.style.pointerEvents = 'auto'; b.onclick = () => U.bogen.close();
-        onClose = close || null; bogen.classList.add('offen'); sperren(true);
+        onClose = close || null; bogen.inert = false; bogen.classList.add('offen'); sperren(true);
       },
-      close() { if (!bogen.classList.contains('offen')) return; bogen.classList.remove('offen'); sperren(false); const f = onClose; onClose = null; f?.(); },
+      close() { if (!bogen.classList.contains('offen')) return; bogen.classList.remove('offen'); bogen.inert = true; document.activeElement?.blur?.(); sperren(false); const f = onClose; onClose = null; f?.(); },
       isOpen: () => bogen.classList.contains('offen'),
     },
     pause: {

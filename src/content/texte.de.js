@@ -2,7 +2,7 @@
 export const T = {
   titel: 'Robo-Heimkehr',
   laden: 'Die Station faltet sich auf …',
-  steuerung: 'WASD laufen · E benutzen · Q/R umschauen · Tab Inventar · Esc Pause',
+  steuerung: 'WASD laufen · E benutzen · Q/R umschauen · Esc Pause',
   'ziel.start': 'Finde heraus, wie du von der Station kommst – schau in den Hangar im Norden.',
   'ziel.teile': 'Finde die fünf Teile für dein Schiff.',
   'ziel.einsetzen': 'Bring die gefundenen Teile zum Schiff im Hangar.',
