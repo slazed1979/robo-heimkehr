@@ -8,6 +8,7 @@ import { createPip } from './actors/pip.js';
 import { installInput } from './game/input.js';
 import { installDebug } from './game/debug.js';
 import { createGame } from './game/game.js';
+import { createUI } from './ui/ui.js';
 
 document.getElementById('laden').textContent = T.laden;
 document.getElementById('hint').textContent = T.steuerung;
@@ -36,5 +37,10 @@ H.start();
 installInput(H);
 const G = createGame(H, pip);
 window.__robo.G = G;
+const U = createUI(G); G.U = U; window.__robo.U = U;
+let uiT = 0;
+H.onStep((t, dt) => { uiT += dt; if (uiT > 0.1) { uiT = 0; U.tick(); } U.place(); });
+U.tick();
+setTimeout(() => { const h = document.getElementById('hint'); if (h) { h.style.transition = 'opacity 1.2s'; h.style.opacity = 0; } }, 12000);   // Steuerungshinweis blendet aus
 installDebug(H, G);
 document.getElementById('laden').classList.add('weg');

@@ -23,6 +23,8 @@ export function installDebug(H, G) {
   window.__game = {
     S: G.S,
     near: () => G.near()?.id ?? null,
+    tick: () => G.U.tick(),
+    bogen: (titel) => G.U.bogen.open({ titel, render: (b) => { b.textContent = 'Testbogen'; } }),
     use: () => G.use()?.id ?? null,
     pos: () => { const p = pc().heroPos; return { x: p.x, z: p.z, room: roomAt(p.x, p.z) }; },
     teleport: (id) => { const [x, z] = freeIn(id); pc().place(x, z); pc().step(0.05); return window.__game.pos(); },
