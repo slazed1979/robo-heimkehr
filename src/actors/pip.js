@@ -125,7 +125,8 @@ export function createPip(paper) {
     const b = bellows(hip, { r: 0.15, n: 6, length: 0.56, name: `leg bellows ${i}` });
     const foot = new THREE.Group(); foot.position.y = -0.62; hip.add(foot);
     box(foot, { w: 0.42, d: 0.68, h: 0.4, y: -0.56, z: 0.08, name: `boot ${i}`, paints: { wall: [patch(Y, TEAL, 0.5, false), bootSide, plain(TEAL), bootSide], roof: plain(Y) } });
-    box(foot, { w: 0.3, d: 0.3, h: 0.14, y: -0.11, z: -0.02, name: `ankle ${i}`, paints: { wall: plain(TEAL, { rivets: true }), roof: plain(TEAL) } });
+    box(foot, { w: 0.34, d: 0.34, h: 0.17, y: -0.14, z: -0.02, name: `ankle ${i}`, paints: { wall: patch(TEAL, Y, 0.78), roof: plain(TEAL) } });   // türkise Knöchelmanschette
+    box(foot, { w: 0.42, d: 0.2, h: 0.24, y: -0.56, z: 0.42 + 2 * GAP + 0.1, name: `toe cap ${i}`, paints: { wall: [patch(Y, CREAM, 0.18, false), plain(Y), plain(Y), plain(Y)], roof: plain(Y) } });   // senfgelbe Stiefelkappe
     return { hip, bellows: b, foot };
   });
 
@@ -133,22 +134,35 @@ export function createPip(paper) {
   const torso = new THREE.Group(); torso.name = 'torso'; body.add(torso);
   box(torso, { w: 0.86, d: 0.56, h: 0.3, y: 1.22, name: 'hips', paints: { wall: [patch(CREAM, TEAL, 0.65, false), plain(CREAM), plain(CREAM), plain(CREAM)], roof: plain(CREAM) } });
   const chest = box(torso, { w: 1.0, d: 0.62, h: 0.86, y: 1.56, name: 'chest', paints: { wall: [chestFront, patch(TEAL, Y, 0.6), plain(TEAL, { rivets: true }), patch(TEAL, Y, 0.4)], roof: plain(Y) } });
-  box(torso, { w: 0.7, d: 0.34, h: 0.62, y: 1.62, z: -0.56, name: 'backpack', paints: { wall: [plain(TEAL), patch(Y, TEAL), patch(TEAL, Y, 0.5, false), patch(Y, TEAL)], roof: plain(Y) } });
+  // Rucksack (Ansicht oben/seitlich): groß und flach, Creme-Deckel mit 4 Nieten, türkise Seitentaschen, Riemen
+  box(torso, { w: 0.86, d: 0.3, h: 0.72, y: 1.58, z: -0.31 - 2.5 * GAP - 0.15, name: 'backpack', paints: { wall: [plain(TEAL), patch(Y, CREAM, 0.5), patch(CREAM, Y, 0.62, false), patch(Y, CREAM, 0.5)], roof: plain(CREAM, { rivets: true }) } });
+  for (const [k, s] of [[0, -1], [1, 1]]) box(torso, { w: 0.08, d: 0.24, h: 0.42, x: s * (0.43 + 2.5 * GAP + 0.04), y: 1.66, z: -0.31 - 2.5 * GAP - 0.15, name: `backpack pocket ${k}`, paints: { wall: plain(TEAL, { rivets: true }), roof: plain(Y) } });
+  for (const [k, s] of [[0, -1], [1, 1]]) card(torso, P2.shape.rect(0.1, 0.24), plain(Y, { rivets: true }), { x: s * 0.3, y: 2.42 + GAP, z: -0.2, ry: 0, name: `backpack strap ${k}` });
+  // Platten-Rock (Ansicht vorne): drei Creme-Platten vor der Hüfte
+  for (let k = 0; k < 3; k++) card(torso, [[-0.15, 0], [0.15, 0], [0.13, -0.3], [-0.13, -0.3]].map(([x, y]) => [x, y]), patch(CREAM, shade(CREAM, -0.08), 0.5, false),
+    { x: (k - 1) * 0.31, y: 1.54, z: 0.31 + GAP + T, name: `skirt plate ${k}` });
 
   // Arme: Schulterpolster (fest) + Schultergelenk → Balg → Manschette → Hand
   const arms = [-1, 1].map((s, i) => {
-    box(torso, { w: 0.34, d: 0.5, h: 0.26, x: s * 0.74, y: 2.2, name: `shoulder pad ${i}`, paints: { wall: patch(Y, CREAM, 0.7, false), roof: plain(Y) } });
-    const sh = new THREE.Group(); sh.position.set(s * 0.72, 2.16, 0); sh.name = `shoulder ${i}`; torso.add(sh);
+    box(torso, { w: 0.34, d: 0.5, h: 0.26, x: s * 0.78, y: 2.2, name: `shoulder pad ${i}`, paints: { wall: patch(Y, CREAM, 0.7, false), roof: plain(Y) } });
+    const sh = new THREE.Group(); sh.position.set(s * 0.78, 2.16, 0); sh.name = `shoulder ${i}`; torso.add(sh);
     const b = bellows(sh, { r: 0.12, n: 5, length: 0.42, name: `arm bellows ${i}` });
     const fore = new THREE.Group(); fore.position.y = -0.48; sh.add(fore);
     box(fore, { w: 0.32, d: 0.32, h: 0.3, y: -0.3, name: `cuff ${i}`, paints: { wall: [patch(TEAL, CREAM, 0.7, false), plain(TEAL, { rivets: true }), plain(TEAL), plain(TEAL)], roof: plain(TEAL) } });
-    const hand = P2.drawnPiece((g, ink) => {                         // Creme-Hand mit vier Fingern und Daumen
-      g.fillStyle = ink(CREAM); D.rect(g, -0.13, 0.17, 0.26, 0.2, 0.05);
-      g.fillStyle = ink(shade(CREAM, -0.08)); for (let f = 0; f < 3; f++) D.rect(g, -0.12 + f * 0.085, 0.02, 0.065, 0.18, 0.025);
-      g.fillStyle = ink(shade(CREAM, -0.04)); D.rect(g, s > 0 ? 0.12 : -0.2, 0.17, 0.08, 0.13, 0.03);
-    }, { w: 0.5, h: 0.45, name: `hand ${i}` });
-    card(fore, hand[0], hand[1], { y: -0.78, z: 0.02, ry: s * 0.35, name: `hand ${i}`, back: 'mirror' });
-    return { sh, bellows: b, fore, s };
+    // Hand: Handteller + drei gegliederte Finger (zwei Glieder, leicht gekrümmt) + Daumen (Ansicht vorne)
+    const hand = new THREE.Group(); hand.position.set(0, -0.3 - 2 * GAP, 0.0); hand.rotation.y = s * 0.35; hand.name = `hand ${i}`; fore.add(hand);
+    card(hand, P2.shape.rect(0.3, 0.22), plain(CREAM, { rivets: true }), { y: -0.22, name: `palm ${i}`, back: 'mirror' });
+    const fingers = [];
+    for (let f = 0; f < 3; f++) {
+      const fg = new THREE.Group(); fg.position.set(-0.1 + f * 0.1, -0.22 - GAP, 0); hand.add(fg);
+      card(fg, P2.shape.rect(0.075, 0.12), plain(shade(CREAM, -0.05)), { y: -0.1, z: T + GAP, name: `finger ${i} ${f}` });
+      const tipG = new THREE.Group(); tipG.position.set(0, -0.12 - GAP, 2 * (T + GAP)); tipG.rotation.x = 0.35; fg.add(tipG);
+      card(tipG, P2.shape.rect(0.07, 0.1), plain(shade(CREAM, -0.1)), { y: -0.08, name: `finger ${i} ${f} tip` });
+      fingers.push({ fg, tipG });
+    }
+    const thumb = new THREE.Group(); thumb.position.set(-s * 0.17, -0.12, 4 * (T + GAP)); thumb.rotation.z = s * 0.5; hand.add(thumb);
+    card(thumb, P2.shape.rect(0.07, 0.12), plain(shade(CREAM, -0.04)), { y: -0.12, name: `thumb ${i}` });
+    return { sh, bellows: b, fore, s, fingers };
   });
 
   // Hals (Balg) und Kopf
@@ -168,12 +182,14 @@ export function createPip(paper) {
     lid.geometry.translate(0, 0, 0); lid.position.y = 0.2; lid.userData.open = 0.2; lid.userData.closed = -0.1; lid.visible = false;
     return { e, lid };
   });
-  for (const s of [-1, 1]) {                                          // Ohr-Scheiben (Senfgelb mit Creme-Mitte)
-    const ear = prismFold(ngon(0.17, 10), { paper: PAPER, h: 0.12, roof: 'flat', thickness: T, edgeWidth: 0.03, seed: seed++, center: true, paints: { wall: plain(Y), roof: patch(Y, CREAM, 0.5) } });
-    ear.rotation.z = -s * Math.PI / 2; ear.position.set(s * (HW / 2 + GAP), 0.02 + HH * 0.5, -0.05); ear.name = `ear ${i(s)}`; head.add(oneSlot(ear)); karten += 2;
-  }
-  // Antenne: Fuß → geknickter Stab (Feder) → rote Kugel
-  const ant = new THREE.Group(); ant.position.set(HW * 0.3, 0.02 + HH + GAP, -0.1); ant.name = 'antenna'; head.add(ant);
+  const earMounts = [-1, 1].map((s) => {                              // Ohr-Scheiben: Senfgelb, grauer Ring, Creme-Mitte
+    const mount = new THREE.Group(); mount.position.set(s * (HW / 2 + GAP), 0.02 + HH * 0.5, -0.05); mount.name = `ear mount ${i(s)}`; head.add(mount);
+    const ear = prismFold(ngon(0.2, 10), { paper: PAPER, h: 0.12, roof: 'flat', thickness: T, edgeWidth: 0.03, seed: seed++, center: true, paints: { wall: plain(Y), roof: patch(Y, '#7a7470', 0.5) } });
+    ear.rotation.z = -s * Math.PI / 2; ear.name = `ear ${i(s)}`; mount.add(oneSlot(ear)); karten += 2;
+    return mount;
+  });
+  // Antenne (Ansicht seitlich/vorne): sitzt auf der RECHTEN Ohrscheibe, steigt mit Knick nach oben, rote Kugel
+  const ant = new THREE.Group(); ant.position.set(0.12 + 0.08 + 3 * GAP, 0.12, 0); ant.name = 'antenna'; earMounts[1].add(ant);
   box(ant, { w: 0.16, d: 0.16, h: 0.08, name: 'antenna base', paints: { wall: plain(CREAM), roof: plain(CREAM) } });
   const stalk = new THREE.Group(); stalk.position.y = 0.08 + GAP; ant.add(stalk);
   card(stalk, P2.shape.rect(0.06, 0.3), plain(Y), { y: 0, name: 'antenna stalk' });
@@ -231,6 +247,18 @@ export function createPip(paper) {
     antSpring.step(dt);
     stalk.rotation.z = antSpring.x * 0.5; stalk.rotation.x = Math.sin(t * 2.1) * 0.05 + lastBob * 1.5;
   };
+  // Greifen (Benutzen mit E): rechter Arm streckt sich nach vorn, Finger krümmen sich. t 0..1..0 über 0.35 s.
+  let greif = 0, greifT = -1;
+  root.userData.greifen = () => { greifT = 0; };
+  const updIdle = root.userData.update;
+  root.userData.update = (dt) => {
+    updIdle(dt);
+    if (greifT >= 0) { greifT += dt; greif = Math.sin(Math.min(1, greifT / 0.35) * Math.PI); if (greifT >= 0.35) { greifT = -1; greif = 0; } }
+    const A = arms[1];
+    if (greif > 0) { A.sh.rotation.x = -1.1 * greif; A.fore.rotation.x = -0.3 * greif; }
+    for (const F of A.fingers) F.tipG.rotation.x = 0.35 + 0.6 * greif;
+  };
+  root.userData.greift = () => greif;
   root.userData.stride(0, 0);
   root.userData.karten = karten;
   return root;
