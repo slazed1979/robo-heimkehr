@@ -12,6 +12,7 @@ import { createUI } from './ui/ui.js';
 import { blastDoor, hatch, safe, updateMechanics } from './world/mechanics.js';
 import { cardClips } from 'papercraft/lib/paperkit-3d.js';
 import { DOORS, ROOMS } from './world/layout.js';
+import { setupRaetsel15 } from './game/raetsel15.js';
 
 document.getElementById('laden').textContent = T.laden;
 document.getElementById('hint').textContent = T.steuerung;
@@ -59,6 +60,7 @@ H.onStep((t, dt) => {
   const p = window.__papercraft?.heroPos;
   if (p && !M.schott.isOpen() && Math.hypot(p.x - M.schott.x, p.z - M.schott.z) < 6) M.schott.open();
 });
+G.R = { r15: setupRaetsel15(H, G, M) };
 Object.assign(window.__robo, { M, cardClips });
 installDebug(H, G);
 document.getElementById('laden').classList.add('weg');

@@ -24,6 +24,11 @@ export function installDebug(H, G) {
     S: G.S,
     near: () => G.near()?.id ?? null,
     tick: () => G.U.tick(),
+    /** Vor ein Objekt des Interaktionsregisters stellen (auf freien Boden daneben) und benutzen. */
+    benutze(id) { const e = G.I.get(id); if (!e) return 'fehlt'; for (const [dx, dz] of [[0, 1.2], [0, -1.2], [1.2, 0], [-1.2, 0], [0.9, 0.9], [-0.9, 0.9]]) { if (pc().place(e.x + dx, e.z + dz)) break; }
+      pc().step(0.1); const c = G.ctx(); if (Math.hypot(c.x - e.x, c.z - e.z) > e.reach) return 'zu weit'; e.use(G.S, c); return 'ok'; },
+    /** Rätselbögen per Klick auf ihre Knöpfe lösen (wie ein Spieler). */
+    klick: (sel) => { const b = document.querySelector(sel); if (!b) return false; b.click(); return true; },
     bogen: (titel) => G.U.bogen.open({ titel, render: (b) => { b.textContent = 'Testbogen'; } }),
     use: () => G.use()?.id ?? null,
     pos: () => { const p = pc().heroPos; return { x: p.x, z: p.z, room: roomAt(p.x, p.z) }; },
