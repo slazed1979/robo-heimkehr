@@ -9,6 +9,9 @@ import { installInput } from './game/input.js';
 import { installDebug } from './game/debug.js';
 import { createGame } from './game/game.js';
 import { createUI } from './ui/ui.js';
+import { blastDoor, hatch, safe, updateMechanics } from './world/mechanics.js';
+import { cardClips } from 'papercraft/lib/paperkit-3d.js';
+import { DOORS, ROOMS } from './world/layout.js';
 
 document.getElementById('laden').textContent = T.laden;
 document.getElementById('hint').textContent = T.steuerung;
@@ -42,5 +45,20 @@ let uiT = 0;
 H.onStep((t, dt) => { uiT += dt; if (uiT > 0.1) { uiT = 0; U.tick(); } U.place(); });
 U.tick();
 setTimeout(() => { const h = document.getElementById('hint'); if (h) { h.style.transition = 'opacity 1.2s'; h.style.opacity = 0; } }, 12000);   // Steuerungshinweis blendet aus
+// Bewegliche Mechanik (Plan 2, Task 5)
+const roomR = (id, k = 0) => ROOMS.filter((r) => r.id === id)[k];
+const sd = DOORS.find((d) => d.id === 'schott-hangar');
+const M = {
+  schott: blastDoor(H, { x: sd.x, z: sd.z, w: sd.w, onOpen: () => G.S.setFlag('hangar_gesehen') }),
+  klappeWest: hatch(H, { x: roomR('rohr_west').x0 + 6, z: roomR('rohr_west').z0 + 0.35, name: 'klappe west' }),
+  klappeOst: hatch(H, { x: roomR('rohr_ost').x1 - 6, z: roomR('rohr_ost').z0 + 0.35, name: 'klappe ost' }),
+  tresor: safe(H, { x: roomR('bruecke', 1).x0 + 4, z: roomR('bruecke', 1).z0 + 2.2 }),
+};
+H.onStep((t, dt) => {
+  updateMechanics(dt);
+  const p = window.__papercraft?.heroPos;
+  if (p && !M.schott.isOpen() && Math.hypot(p.x - M.schott.x, p.z - M.schott.z) < 6) M.schott.open();
+});
+Object.assign(window.__robo, { M, cardClips });
 installDebug(H, G);
 document.getElementById('laden').classList.add('weg');
