@@ -17,6 +17,7 @@ import { setupRaetsel2 } from './game/raetsel2.js';
 import { setupRaetsel3 } from './game/raetsel3.js';
 import { setupRaetsel4 } from './game/raetsel4.js';
 import { setupHangar } from './game/hangar.js';
+import { setupUnruhe } from './game/unruhe-welt.js';
 
 document.getElementById('laden').textContent = T.laden;
 document.getElementById('hint').textContent = T.steuerung;
@@ -36,7 +37,7 @@ const DEBUG = new URLSearchParams(location.search).has('debug');
 const ROBO = { H };   // nur mit ?debug als window.__robo sichtbar (Tests, Aufnahmen)
 if (DEBUG) window.__robo = ROBO;
 if (H.flags.TEST) { buildTestCard(H); ROBO.testkarte = true; }
-else { buildStation(H); ROBO.station = true; }
+else { ROBO.welt = buildStation(H); ROBO.station = true; }
 // Pip, die Spielfigur (Vorlage refs/pip-referenz.webp)
 const pip = createPip(H.paper);
 const pipHandle = H.popup(null, null, { node: pip, height: 3.6, x: START.x, z: START.z, yaw: 0 });
@@ -67,6 +68,7 @@ H.onStep((t, dt) => {
   if (p && !M.schott.isOpen() && Math.hypot(p.x - M.schott.x, p.z - M.schott.z) < 6) M.schott.open();
 });
 G.R = { r15: setupRaetsel15(H, G, M), r2: setupRaetsel2(H, G), r3: setupRaetsel3(H, G, M), r4: setupRaetsel4(H, G, M), hangar: setupHangar(H, G) };
+if (ROBO.welt) G.R.unruhe = setupUnruhe(H, G, ROBO.welt);
 Object.assign(ROBO, { M, cardClips });
 installDebug(H, G);
 document.getElementById('laden').classList.add('weg');
