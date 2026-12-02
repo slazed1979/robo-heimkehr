@@ -30,3 +30,11 @@ Format je Eintrag: gebaut / Annahmen / gemessen / Schwächen / offene Punkte.
   2. am nächsten am Referenz-Grundriss (Bruch im Nordgang, Nischen, Rohre), breit.
   3. stärkstes Papiergefühl und Licht (dünne Wände, Papierschnipsel), aber Station zerstückelt.
   4. dichteste Details, bedruckte Deckplatten mit Nieten, klarer Kreuzgang.
+
+## 2026-12-02 – Konzeptbilder Runde 2: Kombination (Plan 1, Task 2)
+- **Nutzer:** „Kombi“ → Bild 4 als Basis (Layout, Dichte, Druck) + Bild 3 als Stimmung/Licht/Papierschnipsel.
+- **Generiert:** 2 Bilder (gemini-3-pro-image, Inputs: konzept-4 = Layout/Dichte, konzept-3 = Stimmung) → **4.821 Credits**.
+  Gesamt bisher **16.873 Credits** von ≈ 53.000.
+- **Gewählt als Look-Ziel:** `refs/konzept/look-ziel.png` = kombi-a (Werkzeugwand passt zur Werkstattnische).
+- **Gemessen (konzept-4, Profil night):** lumaP50 0.21, satMean 0.45, Schatten #0A1023 (zu dunkel/schwarz für den Skill –
+  unser Build hellt Schatten ins Lila-Blaue auf), focusHeight 0.95 (kaum Tilt-Shift → im Build stärker), barePct 56.6.
