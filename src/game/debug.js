@@ -2,8 +2,13 @@
 import * as THREE from 'three';
 import { ROOMS, roomAt } from '../world/layout.js';
 
-export function installDebug(H) {
-  if (!new URLSearchParams(location.search).has('debug')) return;
+export function installDebug(H, G) {
+  const Q = new URLSearchParams(location.search);
+  if (!Q.has('debug')) return;
+  if (Q.has('testding')) {                       // Test-Objekt direkt vor Pips Startplatz (nur für Tests)
+    const p = window.__papercraft.heroPos;
+    G.I.add({ id: 'testding', x: p.x, z: p.z + 1.4, label: () => 'aktion.nehmen', use: (S) => S.give('testding') });
+  }
   const pc = () => window.__papercraft;
   /** Nächster begehbarer Punkt nahe der Raummitte (spiralförmige Suche), damit Teleport nie in einer Kiste landet. */
   const freeIn = (id) => {
@@ -16,6 +21,9 @@ export function installDebug(H) {
   };
   const v = new THREE.Vector3();
   window.__game = {
+    S: G.S,
+    near: () => G.near()?.id ?? null,
+    use: () => G.use()?.id ?? null,
     pos: () => { const p = pc().heroPos; return { x: p.x, z: p.z, room: roomAt(p.x, p.z) }; },
     teleport: (id) => { const [x, z] = freeIn(id); pc().place(x, z); pc().step(0.05); return window.__game.pos(); },
     yaw: () => H.view.yaw,

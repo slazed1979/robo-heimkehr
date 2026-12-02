@@ -7,6 +7,7 @@ import { START, onFloor, roomAt } from './world/layout.js';
 import { createPip } from './actors/pip.js';
 import { installInput } from './game/input.js';
 import { installDebug } from './game/debug.js';
+import { createGame } from './game/game.js';
 
 document.getElementById('laden').textContent = T.laden;
 document.getElementById('hint').textContent = T.steuerung;
@@ -33,5 +34,7 @@ H.onStep((t, dt) => pip.userData.update(dt));
 Object.assign(window.__robo, { START, onFloor, roomAt, pip: { karten: pip.userData.karten, node: pip } });
 H.start();
 installInput(H);
-installDebug(H);
+const G = createGame(H, pip);
+window.__robo.G = G;
+installDebug(H, G);
 document.getElementById('laden').classList.add('weg');
