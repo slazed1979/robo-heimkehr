@@ -48,7 +48,7 @@ test('das ganze Level durchspielen – nur Benutzen, Laufen und Rätselknöpfe, 
 test('Helfer geben gestufte Hinweise: Bitte, dann drei Stufen bis zur Lösung', async ({ page }) => {
   await page.goto('/?capture&debug');
   await warteAufWelt(page, 0, 2);
-  const sag = async () => { await page.evaluate(() => window.__game.benutze('helfer:brumm')); return page.locator('.blase .txt').textContent(); };
+  const sag = () => page.evaluate(() => { window.__game.benutze('helfer:brumm'); return window.__robo.U.zuletzt.text; });
   expect(await sag()).toContain('Rad klemmt');
   expect(await sag()).toContain('Öl');
   await sag();

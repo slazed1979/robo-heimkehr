@@ -60,7 +60,8 @@ export function createUI(G) {
       isOpen: () => pause.classList.contains('offen'),
     },
     /** Sprechblase über einem Weltpunkt; verschwindet nach ms oder beim nächsten say. */
-    say(wer, text, weltPunkt, ms = 4200) {
+    say(wer, text, weltPunkt, ms = 5000) {
+      U.zuletzt = { wer, text };
       U._blase?.remove(); const b = el('div', 'blase zettel'); b.innerHTML = `<span class="wer"></span><span class="txt"></span>`;
       b.querySelector('.wer').textContent = wer; b.querySelector('.txt').textContent = text; U._blase = b; U._blaseAt = weltPunkt;
       clearTimeout(U._bt); U._bt = setTimeout(() => { b.remove(); if (U._blase === b) U._blase = null; }, ms);
