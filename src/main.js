@@ -3,7 +3,7 @@ import { T } from './content/texte.de.js';
 import { buildTestCard } from './world/testcard.js';
 import { C } from './world/palette.js';
 import { buildStation } from './world/station.js';
-import { START } from './world/layout.js';
+import { START, onFloor, roomAt } from './world/layout.js';
 import { createPip } from './actors/pip.js';
 
 document.getElementById('laden').textContent = T.laden;
@@ -25,6 +25,6 @@ const pip = createPip(H.paper);
 const pipHandle = H.popup(null, null, { node: pip, height: 3.6, x: START.x, z: START.z, yaw: 0 });
 H.setHero(pipHandle, { stride: pip.userData.stride, step: 1.25, surface: () => 'wood' });
 H.onStep((t, dt) => pip.userData.update(dt));
-Object.assign(window.__robo, { START, pip: { karten: pip.userData.karten, node: pip } });
+Object.assign(window.__robo, { START, onFloor, roomAt, pip: { karten: pip.userData.karten, node: pip } });
 H.start();
 document.getElementById('laden').classList.add('weg');

@@ -38,3 +38,8 @@ Format je Eintrag: gebaut / Annahmen / gemessen / Schwächen / offene Punkte.
 - **Gewählt als Look-Ziel:** `refs/konzept/look-ziel.png` = kombi-a (Werkzeugwand passt zur Werkstattnische).
 - **Gemessen (konzept-4, Profil night):** lumaP50 0.21, satMean 0.45, Schatten #0A1023 (zu dunkel/schwarz für den Skill –
   unser Build hellt Schatten ins Lila-Blaue auf), focusHeight 0.95 (kaum Tilt-Shift → im Build stärker), barePct 56.6.
+
+## 2026-12-02 – Interaktives Artifact (Nutzerwunsch)
+- Gebaute Seite (`dist/`) als privates Claude-Artifact veröffentlicht: slug `af64b64d-984e-4c33-8390-d6eb1515aad7`,
+  https://claude.ai/artifact/NfBcE57tYBKxaJ4Lv68mgA. Vite `base: './'` (relative Pfade, auch für Render passend).
+  Wird bei jedem Meilenstein neu veröffentlicht.

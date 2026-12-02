@@ -41,7 +41,7 @@ export function dressRooms(H) {
   { const f = room('funk'); const [x, z] = at(f, 0.5, 0.3); console_(H, x, z, { w: 2.4, screen: '#9fd6c8' }); }
   { const b = room('bruch'); for (const [u, v] of [[0.6, 0.6], [0.75, 0.7]]) { const [x, z] = at(b, u, v); crate(H, x, z, 1.2, u * 3); } }
   for (const id of ['rohr_west', 'rohr_ost']) { const r = room(id); for (const u of [0.2, 0.5, 0.8]) { const [x, z] = at(r, u, 0.35); tank(H, x, z, { r: 0.6, h: 1.6, band: C.steel4 }); } }
-  { const s = room('start'); for (const [u, v] of [[0.15, 0.4], [0.85, 0.6]]) { const [x, z] = at(s, u, v); crate(H, x, z, 1.3, u); } }
+  { const s = room('start'); for (const [u, v] of [[0.12, 0.16], [0.88, 0.16]]) { const [x, z] = at(s, u, v); crate(H, x, z, 1.1, u); } }   // hinten in die Ecken: Startpunkt und Wege frei
   { const h = room('hangar'); for (const [u, v] of [[0.1, 0.2], [0.9, 0.25], [0.12, 0.8], [0.88, 0.8]]) { const [x, z] = at(h, u, v); crate(H, x, z, 1.8, v); } }
   // Kreuzung/Korridore: ein paar Kisten an den Wänden
   { const k = room('nord'); for (const [u, v] of [[0.22, 0.25], [0.24, 0.3], [0.7, 0.25], [0.9, 0.7]]) { const [x, z] = at(k, u, v); crate(H, x, z, 1.2, u * 4); } }
